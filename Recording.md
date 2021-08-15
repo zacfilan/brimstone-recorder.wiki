@@ -1,6 +1,4 @@
-# Recording
-
-Still here? Cool. Go to some website. Poke the ![Brimstone Icon](/images/grey_b_32.png) icon to launch the workspace.  
+Still here? Cool. Go to some website. Poke the ![Brimstone Icon](./images/grey_b_32.png) icon to launch the workspace.  
 
 ## Recording Tips, Dos and Don'ts.
 
