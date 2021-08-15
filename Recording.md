@@ -22,3 +22,17 @@ Still here? Cool. Go to some website. Poke the ![Brimstone Icon](./images/grey_b
 
 * Brimstone cannot record inside of shadow dom components. Here are some possible workarounds.
 * For the \<select\> element dropdown: Rather than open the dropdown and scroll, get focus to the element via tab, click or doubleclick, then try a keypress directly on the select. e.g. If your choice starts with o, type o. This will cycle through the choices starting with o. Arrow keys also work. Experiment. 
+
+## FAQ
+1. How do I record scrolling?
+
+    As of 7/21/2021 only mouse wheel scrolling is recorded. Specfically, moving scrollbars with mousedown, mousemove, mouseup will not be interpreted as a scroll user input.
+
+2. Why can't I record a maximized tab?
+
+    Brimstone uses the [chrome.debugger](https://developer.chrome.com/docs/extensions/reference/debugger/) API, which injects a banner into the browser. You need to leave some space for it.
+
+2. Why do I get "You must close the existing debugger first" alerts when I try to record or play?
+
+    You can't start a recording or playback if there is already a developer debugger attached. Brimstone uses the [chrome.debugger](https://developer.chrome.com/docs/extensions/reference/debugger/) API, and can't reuse an existing connection. You can attach a developer debugger **after** the recording or playback has started though.
+
