@@ -1,6 +1,6 @@
 Still here? Cool. Go to some website. Poke the ![Brimstone Icon](./images/grey_b_32.png) icon to launch the workspace.  
 
-## Recording Tips, Dos and Don'ts.
+## Dos and Don'ts.
 
 * Do type slower than normal.
 
@@ -18,7 +18,7 @@ Still here? Cool. Go to some website. Poke the ![Brimstone Icon](./images/grey_b
 
     Outside of Brimstone, I am in the habit of wiggling the mouse around while I wait for the next screen in the browser to render. I am easily bored. *Don't do this when recording in Brimstone.* Brimstone uses your movement of the mouse as an indication that the screen **is** ready for your next user action. 
 
-## Recording Workarounds
+## Workarounds
 
 * Brimstone cannot record inside of shadow dom components. Here are some possible workarounds.
 * For the \<select\> element dropdown: Rather than open the dropdown and scroll, get focus to the element via tab, click or doubleclick, then try a keypress directly on the select. e.g. If your choice starts with o, type o. This will cycle through the choices starting with o. Arrow keys also work. Experiment. 
