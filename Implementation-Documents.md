@@ -53,7 +53,7 @@ done on that one tab.
 ## Issues
 
 * [Record. Disconnect debugger. Record. Makes double recordings.](https://github.com/zacfilan/brimstone-recorder/issues/27)
-* Cannot support multi-tab/multi-window recordings. 
+* [Support multi window recordings](https://github.com/zacfilan/brimstone-recorder/issues/40)
 * [Can't switch a non-incognito tab into an incognito tab.](https://github.com/zacfilan/brimstone-recorder/issues/38) 
 
 # Change Proposed
