@@ -4,9 +4,12 @@ Still here? Cool. Go to some website. Poke the ![Brimstone Icon](https://github.
 
 * Do type slower than normal.
 
-    Brimstone is executing code, including taking a screenshot, for each key you press. If you perform too many user input actions too fast, some events may be missed. Some searches and filters update a chunk of the screen each time you press a key. Be aware of that, slow down and look at the screen for a moment between each keypress. 
+    Brimstone is executing code, including taking a screenshot, for each key you press. If you perform too many user input actions too fast, some events may be missed. For example some searches and filters update a chunk of the screen each time you press a key. Be aware of that, slow down and look at the screen for a moment between each keypress. 
     
 * Do watch the workspace to see what Brimstone recorded for each user action.
+
+    Just before you record an action, you are tacitly saything that screen is in the correct state after executing the _previous_ action. Only you know
+if your app is truely working _correctly_. Brimstone can only tell you when it is working _differently_. 
 
 * Do use the mouse scroll wheel for scrolling. Do use it slower than normal.
 
