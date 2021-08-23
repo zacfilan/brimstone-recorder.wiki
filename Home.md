@@ -28,6 +28,6 @@ The intended audience is quality engineers, web-software developers, automation 
 
 Still here? Cool. You may want to read the sections
   
-[Recording](#recording)  
+[Recording](#Recording)  
 [Playing](#playing)  
 [Addressing Screen Mismatches](#addressing-screen-mismatches)
