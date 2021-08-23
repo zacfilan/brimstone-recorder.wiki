@@ -1,4 +1,8 @@
-Go to some website. Poke the ![Brimstone Icon](https://github.com/zacfilan/brimstone-recorder/blob/master/images/grey_b_32.png) icon to launch the workspace.  
+# Launch the workspace.
+
+Go to the website you want to record. Poke the ![Brimstone Icon](https://github.com/zacfilan/brimstone-recorder/blob/master/images/grey_b_32.png) icon to launch the workspace. 
+
+Start a recording by clicking the Video Recorder icon.
 
 ## Dos and Don'ts.
 
