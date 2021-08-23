@@ -8,10 +8,15 @@ Start playing by clicking the play icon <img src="https://github.com/zacfilan/br
 
 Stop playing by clicking the play icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/play-solid.svg" alt="alt text" width="32" height="32"> again.
 
-# Resume Playing
+# Play from Step
 
-You can resume plyback from any step. The app needs to be that state though, else you will get screen mismatches. To resume playback simply navigate to a
-particular step and click the play icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/play-solid.svg" alt="alt text" width="32" height="32">. Play will start from the user action shown.
+You can play starting from any step. The app needs to be that state though, else you will get screen mismatches. In other words, the app should look like 
+the left screen, the one the action is going to be played on. Navigate to a
+particular step and click the play icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/play-solid.svg" alt="alt text" width="32" height="32">. Play will start from the user action shown in the left screen.
+
+# Resume Playback After Fixing a Mismatch
+
+A common workflow is to play a test, then allow some pixel differences on the failed step. Resume playback detects this condition automatically. To resume playback after a failed step, click the play icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/play-solid.svg" alt="alt text" width="32" height="32">. Brimstone will not play the user action on the left, that led to the failed step, but rather will start back up immediately checking the fixed expected screenshot against the actual screenshot. 
 
 ## Dos and Don'ts.
 
