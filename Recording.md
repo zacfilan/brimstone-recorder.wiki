@@ -1,4 +1,4 @@
-Still here? Cool. Go to some website. Poke the ![Brimstone Icon](./images/grey_b_32.png) icon to launch the workspace.  
+Still here? Cool. Go to some website. Poke the ![Brimstone Icon](https://github.com/zacfilan/brimstone-recorder/blob/master/images/grey_b_32.png) icon to launch the workspace.  
 
 ## Dos and Don'ts.
 
