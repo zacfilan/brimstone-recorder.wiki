@@ -30,4 +30,4 @@ Still here? Cool. You may want to read the sections
   
 [Recording](#recording)  
 [Playing](#playing)  
-[Something]()
+[Addressing Screen Mismatches](#addressing-screen-mismatches)
