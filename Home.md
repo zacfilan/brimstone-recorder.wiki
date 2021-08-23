@@ -26,8 +26,10 @@ The intended audience is quality engineers, web-software developers, automation 
 
 # Next Steps
 
-Still here? Cool. You may want to read the sections
+Still here? Cool. You may want to read the sections:
   
 [Recording](https://github.com/zacfilan/brimstone-recorder/wiki/Recording)  
 [Playing](https://github.com/zacfilan/brimstone-recorder/wiki/Playing)  
 [Addressing Screen Mismatches](https://github.com/zacfilan/brimstone-recorder/wiki/Addressing-Screen-Mismatches)
+
+or just play around with the app.
