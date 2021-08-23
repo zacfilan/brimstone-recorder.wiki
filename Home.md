@@ -24,4 +24,10 @@ Brimstone uses the [chrome devtools protocol](https://chromedevtools.github.io/d
 
 The intended audience is quality engineers, web-software developers, automation engineers, and you. :)
 
+# Next Steps
 
+Still here? Cool. You may want to read the sections
+  
+[Recording](#recording)  
+[Playing](#playing)  
+[Something]()
