@@ -19,8 +19,7 @@ Set the current step to the one you want to record over. When you click the Vide
     
 * Do watch the workspace to see what Brimstone recorded for each user action.
 
-    Just before you record an action, you are tacitly saything that screen is in the correct state after executing the _previous_ action. Only you know
-if your app is truely working _correctly_. Brimstone can only tell you when it is working _differently_. 
+    Just before you record an action, you are tacitly saything that the curent screen is in the correct state after executing the _previous_ action. Only you know if your app is truely working _correctly_. Brimstone can only tell you when it is working _differently_. 
 
 * Do use the mouse scroll wheel for scrolling. Do use it slower than normal.
 
