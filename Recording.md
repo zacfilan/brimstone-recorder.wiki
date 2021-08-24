@@ -6,7 +6,7 @@ Go to the website you want to record. Poke the ![Brimstone Icon](https://github.
 Start a recording by clicking the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32">. Then enter the url you want to start recording from into the prompt popup.
 
 ## Stop a recording
-Start a recording by clicking the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32"> again.
+Stop a recording by clicking the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32"> again.
 
 ## Resume/Append to a recording.
 Set the current step to the one you want to record over. When you click the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32"> all steps past this point will be deleted, and your subsequent recorded steps will be appended.
