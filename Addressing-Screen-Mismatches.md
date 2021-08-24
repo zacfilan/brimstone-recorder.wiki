@@ -16,7 +16,7 @@ The actual view is the last screenshot that was taken while playing the test. Br
 match the expected.
 
 # Allowed Differences View
-This view may show difference between Expected and Actual views as red pixels. It may show volatile regions in orange. Pixels in volatile regions are allowed to differ run over run. If pixels in a volatile region were in fact different this run they are shown in yellow. 
+This view may show differences between Expected and Actual views as red pixels. It may show volatile regions in orange. Pixels in volatile regions are allowed to differ run over run. If pixels in a volatile region were in fact different this run they are shown in yellow. 
 
 ## Adding a Volatile Region
 If you want to make the current particular red pixels volatile, click the thumbs up button. To add a larger volatile region, use the crosshairs to define one or more rectangles, then click the "thumbs up" button.
