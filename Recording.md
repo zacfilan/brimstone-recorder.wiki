@@ -13,6 +13,8 @@ Set the current step to the one you want to record over. When you click the Vide
  your subsequent recorded steps will be appended.
 ## Dos and Don'ts.
 
+* Don't use a password manager or chrome autofill to auto populate fields, this is invisible to the recorder.
+
 * Do type slower than normal.
 
     Brimstone is executing code, including taking a screenshot, for each key you press. If you perform too many user input actions too fast, some events may be missed. For example some searches and filters update a chunk of the screen each time you press a key. Be aware of that, slow down and look at the screen for a moment between each keypress. 
