@@ -20,4 +20,5 @@ A common workflow is to play a test, then allow some pixel differences on the fa
 
 ## Dos and Don'ts.
 
+* Don't use a password manager or chrome autofill to auto populate fields, this can interfere with playback.
 * Don't multi-task during playback. Mousing or typing in other applications could affect playback.
