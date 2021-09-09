@@ -38,6 +38,16 @@ Set the current step to the one you want to record over. When you click the Vide
 * Brimstone cannot record inside of shadow dom components. Here are some possible workarounds.
 * For the \<select\> element dropdown: Rather than open the dropdown and scroll, get focus to the element via tab, click or doubleclick, then try a keypress directly on the select. e.g. If your choice starts with o, type o. This will cycle through the choices starting with o. Arrow keys also work. Experiment. 
 
+# Configuration
+
+Certain aspects of recording an be controlled by user configuration.
+
+## Keypresses
+
+Recording keypresses can operate in two modes. The first is strict mode. In strict mode, every keypress is considered an individual user action and generates its own step and screenshot in the recording. The advantage of this mode is enhanced verification. e.g. Some search inputs offer new suggestions for each key typed. This mode will check these. The disadvatage is it is generally slower.
+
+The second is loose mode. In loose mode the keypresses that occur *on the same input* are bundled until a terminating user action is detected. This mode, generates one user action (and screenshot) in the recording for potentially many actual user actions that were performed during recording. The advantages of this mode include less steps recorded which translates directly to improved recording speed, playback speed, and smaller recording filesize. The disadvantage is reduced verification. 
+
 ## FAQ
 1. How do I record scrolling?
 
