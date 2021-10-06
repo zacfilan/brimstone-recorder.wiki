@@ -1,6 +1,8 @@
-## Launch the workspace
+# Launch 
 
 Poke the extension icon to launch the workspace ![Brimstone Icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/launchIcon.png). 
+
+# Description
 
 The workspace is the main control window for your recording and testing session. Version v1.1.1 is described below.
 ![Workspace](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/workspace.png)
