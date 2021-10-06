@@ -28,15 +28,25 @@ The workspace is the main control window for your recording and testing section.
 
 ## Start a new recording
 
-If there is a previously recorded test in the workspace, clear it by clicking the trash icon. Start a new recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
+If there is a previously recorded test in the workspace, clear it by clicking the trash icon.
+
+Start a new recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
 
 Then enter the url you want to start recording from into the prompt popup. 
 
 ![Url Prompt](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/urlPrompt.png)
 
-
-
 The record icon should turn red, ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) and the browser should navigate to your URL. **This action will take over the current active tab of the browser.** Focus has already been givin to your web app. You are now ready to start recording user actions in your web app.
+
+## Resume/Append to a recording.
+
+If there is already a recording in the workspace it is possible to record over any tail of it. Set the current step to the one you want to record over.
+
+Click the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png). **This step and all past this point will be deleted!** 
+
+The record icon should turn red ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png).
+
+The browser should navigate to your URL. **This action will take over the current active tab of the browser.** Focus has already been givin to your web app. You are now ready to start recording user actions in your web app. All user actions recorded will be appended to the just truncated test.
 
 ## Recording User Actions
 Start using your application 'normally'. When Brimstone observes what it considers to be an atomic user action it will record the screen, and update the action card of the workspace. The following user actions are recordable.
@@ -73,11 +83,7 @@ Start using your application 'normally'. When Brimstone observes what it conside
     Outside of Brimstone, I am in the habit of wiggling the mouse around while I wait for the next screen in the browser to render. I am easily bored. *Don't do this when recording in Brimstone.* Brimstone uses your movement of the mouse as an indication that the screen **is** ready for your next user action. 
 
 ## Stop a recording
-Stop a recording by clicking the Video Recorder icon ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) again, and it should revert to its inactive state ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
-
-## Resume/Append to a recording.
-Set the current step to the one you want to record over. When you click the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32"> this step and all past this point will be deleted, then 
- your subsequent recorded steps will be appended.
+Stop a recording by clicking the Video Recorder icon ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) again, and it should revert to its inactive state ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png). This will capture the final expected state for the last user action recorded.
 
 ## FAQ
 1. How do I record scrolling?
