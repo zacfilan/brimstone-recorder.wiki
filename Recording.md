@@ -46,7 +46,7 @@ Click record icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-
 
 The record icon should turn red ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png).
 
-The browser should navigate to your URL. **This action will take over the current active tab of the browser.** Focus has already been givin to your web app. You are now ready to start recording user actions in your web app. All user actions recorded will be appended to the just truncated test.
+The browser will **not** navigate. **This action will take over the current active tab of the browser.** Focus has already been givin to your web app. You are now ready to start recording user actions in your web app. All user actions recorded will be appended to the just truncated test.
 
 ## Recording User Actions
 Start using your application 'normally'. When Brimstone observes what it considers to be an atomic user action it will record the screen, and update the action card of the workspace. The following user actions are recordable.
