@@ -43,10 +43,13 @@ Start using your application 'normally'. When Brimstone observes what it conside
 3. mouse right click
 4. mouse left double click
 5. mouse wheel scroll**
+6. select change events***
 
 *Keypresses are queued and recorded when the user has stopped typing for a configurable amount of time (500ms). Most of the time it suffices to type at a normal speed. However, if you want to record the screen state after each keystroke (for example to verify a list is filtered/populated correctly every time the user presses a key) just type slow enough to see the recorded state in the workspace after each key.
 
 **Mouse wheel scroll events are (as of v1.1.1) aggregated in such a way the first may not update the browser. This is a known issue that will fixed.
+
+***Events that happen inside of the shadow DOM are not recorded. The event will be registered and recorded when the actual value changes.
 
 ## Stop a recording
 Stop a recording by clicking the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32"> again.
