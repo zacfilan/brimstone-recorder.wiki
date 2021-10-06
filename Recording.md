@@ -27,7 +27,11 @@ The workspace is the main control window for your recording and testing section.
 18. Infobar area. Various information is displayed here during use.  
 
 ## Start a recording
-Start a recording by clicking the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32">. Then enter the url you want to start recording from into the prompt popup.
+Start a recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
+
+Then enter the url you want to start recording from into the prompt popup. 
+
+![Url Prompt](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/urlPrompt.png)
 
 ## Stop a recording
 Stop a recording by clicking the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32"> again.
