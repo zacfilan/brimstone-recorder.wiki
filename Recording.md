@@ -28,7 +28,7 @@ The workspace is the main control window for your recording and testing section.
 
 ## Start a new recording
 
-If there is a previously recorded test in the workspace, clear it by clicking the trash icon.
+If there is a previously recorded test in the workspace, clear it by clicking the trash icon ![Trach icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/trashIcon.png).
 
 Start a new recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
 
@@ -42,7 +42,7 @@ The record icon should turn red, ![Red Record](https://github.com/zacfilan/brims
 
 If there is already a recording in the workspace it is possible to record over any tail of it. Set the current step to the one you want to record over.
 
-Click the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png). **This step and all past this point will be deleted!** 
+Click record icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png). **This step and all past this point will be deleted!** 
 
 The record icon should turn red ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png).
 
