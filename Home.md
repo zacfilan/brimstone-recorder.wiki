@@ -29,7 +29,7 @@ The intended audience is quality engineers, web-software developers, automation 
 Still here? Cool. You may want to read the sections:
 
 [Installing](https://github.com/zacfilan/brimstone-recorder/wiki/Installing)  
-[Workspace](https://github.com/zacfilan/brimstone-recorder/wiki/Workspace)  
+[Getting Started](https://github.com/zacfilan/brimstone-recorder/wiki/Getting-Started)  
 [Recording](https://github.com/zacfilan/brimstone-recorder/wiki/Recording)  
 [Playing](https://github.com/zacfilan/brimstone-recorder/wiki/Playing)  
 [Addressing Screen Mismatches](https://github.com/zacfilan/brimstone-recorder/wiki/Addressing-Screen-Mismatches)
