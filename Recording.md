@@ -1,24 +1,17 @@
 ## Start a new recording
 
-If there is a previously recorded test in the workspace, clear it by clicking the trash icon ![Trach icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/trashIcon.png).
-
-Start a new recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
-
-Then enter the url you want to start recording from into the prompt popup. 
-
-![Url Prompt](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/urlPrompt.png)
-
+If there is a previously recorded test in the workspace, clear it by clicking the trash icon ![Trach icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/trashIcon.png).  
+Start a new recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).  
+Then enter the url you want to start recording from into the prompt popup.  
+![Url Prompt](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/urlPrompt.png)  
 The record icon should turn red, ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) and the browser should navigate to your URL. **This action will take over the current active tab of the browser.** Focus has already been given to your web app. You are now ready to start recording user actions in your web app.
 
 ## Resume/Append to a recording.
 
-If there is already a recording in the workspace it is possible to record over any tail of it. Set the current step to the one you want to record over.
-
-Click record icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png). **This step and all past this point will be deleted!** 
-
-The record icon should turn red ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png).
-
-The browser will **not** navigate. **This action will take over the current active tab of the browser.** Focus has already been given to your web app. You are now ready to start recording user actions in your web app. All user actions recorded will be appended to the just truncated test.
+If there is already a recording in the workspace it is possible to record over any tail of it. Set the current step to the one you want to record over.  
+Click record icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png). **This step and all past this point will be deleted!**  
+The record icon should turn red ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png).  
+The browser will **not** navigate. **This action will take over the current active tab of the browser.** Focus has already been given to your web app. You are now ready to start recording user actions in your web app. All user actions recorded will be appended to the just truncated test.  
 
 ## Recording User Actions
 Start using your application 'normally'. When Brimstone observes what it considers to be an atomic user action it will record the screen, and update the action card of the workspace. The following user actions are recordable.
@@ -38,32 +31,22 @@ Start using your application 'normally'. When Brimstone observes what it conside
 
 ### Dos and Don'ts.
 
-* Don't use a password manager or chrome autofill to auto populate fields, this is invisible to the recorder.
- 
-* Do watch the workspace to see what Brimstone recorded for each user action.
-
-    Just before you record an action, you are tacitly saything that the curent screen is in the correct state after executing the _previous_ action. Only you know if your app is truely working _correctly_. Brimstone can only tell you when it is working _differently_. 
-
-* Do use the mouse scroll wheel for scrolling. Do use it slower than normal.
-
-* Do always end your recording by pressing the 'End Recording' button.
-
-* Do save and organize your recordings.
-
-* Don't move the mouse unless the screen is actually ready for your next user action.
-
-    Outside of Brimstone, I am in the habit of wiggling the mouse around while I wait for the next screen in the browser to render. I am easily bored. *Don't do this when recording in Brimstone.* Brimstone uses your movement of the mouse as an indication that the screen **is** ready for your next user action. 
+* Don't use a password manager or chrome autofill to auto populate fields, this is invisible to the recorder.   
+* Do watch the workspace to see what Brimstone recorded for each user action.  
+    Just before you record an action, you are tacitly saything that the curent screen is in the correct state after executing the _previous_ action. Only you know if your app is truely working _correctly_. Brimstone can only tell you when it is working _differently_.  
+* Do use the mouse scroll wheel for scrolling. Do use it slower than normal.  
+* Do always end your recording by pressing the 'End Recording' button.  
+* Do save and organize your recordings.  
+* Don't move the mouse unless the screen is actually ready for your next user action.  
+    Outside of Brimstone, I am in the habit of wiggling the mouse around while I wait for the next screen in the browser to render. I am easily bored. *Don't do this when recording in Brimstone.* Brimstone uses your movement of the mouse as an indication that the screen **is** ready for your next user action.  
 
 ## Stop a recording
 Stop a recording by clicking the Video Recorder icon ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) again, and it should revert to its inactive state ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png). This will capture the final expected state for the last user action recorded.
 
 ## FAQ
-1. How do I record scrolling?
-
-    As of 7/21/2021 only mouse wheel scrolling is recorded. Specfically, moving scrollbars with mousedown, mousemove, mouseup will not be interpreted as a scroll user input.
-
-2. Why can't I record a maximized tab?
-
-    Brimstone uses the [chrome.debugger](https://developer.chrome.com/docs/extensions/reference/debugger/) API, which injects a banner into the browser. You need to leave some space for it.
+1. How do I record scrolling?  
+    As of 7/21/2021 only mouse wheel scrolling is recorded. Specfically, moving scrollbars with mousedown, mousemove, mouseup will not be interpreted as a scroll user input.  
+2. Why can't I record a maximized tab?  
+    Brimstone uses the [chrome.debugger](https://developer.chrome.com/docs/extensions/reference/debugger/) API, which injects a banner into the browser. You need to leave some space for it.  
 
 
