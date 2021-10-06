@@ -1,10 +1,10 @@
 # Launch the workspace
 
-Poke the ![Brimstone Icon](https://github.com/zacfilan/brimstone-recorder/blob/master/images/grey_b_32.png) icon to launch the workspace. 
+Poke the extension icon to launch the workspace ![Brimstone Icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/launchIcon.png). 
 
 # Workspace
 
-The workspace is the main control window for your recording and testing section. Version v1.1.1 is described below.
+The workspace is the main control window for your recording and testing session. Version v1.1.1 is described below.
 ![Workspace](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/workspace.png)
 
 1. Load icon. Use this to load a pre-recorded test from the local filesystem.
@@ -16,7 +16,7 @@ The workspace is the main control window for your recording and testing section.
 7. Back icon. Use this to move back one step in the recording. Does not drive the browser.
 8. Record icon. Use this to start or continue a recording.
 9. Play icon. Use this to play the current recording, from the current position into the browser. This drives the test into the browser.
-10. Forward icon. Use this to move forwrd on step in the recording. Does not drive the browser.
+10. Forward icon. Use this to move forword on step in the recording. Does not drive the browser.
 11. Fast forward icon. Use this to seek to the last step of the recording. Does not drive the browser.
 12. Allow differences icon. This is used to allow differences when the actual screenshot does not match the expected screenshot during playback.
 13. Undo allow differences icon. This removes the allowed differences previously set.
@@ -36,7 +36,7 @@ Then enter the url you want to start recording from into the prompt popup.
 
 ![Url Prompt](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/urlPrompt.png)
 
-The record icon should turn red, ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) and the browser should navigate to your URL. **This action will take over the current active tab of the browser.** Focus has already been givin to your web app. You are now ready to start recording user actions in your web app.
+The record icon should turn red, ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) and the browser should navigate to your URL. **This action will take over the current active tab of the browser.** Focus has already been given to your web app. You are now ready to start recording user actions in your web app.
 
 ## Resume/Append to a recording.
 
@@ -46,7 +46,7 @@ Click record icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-
 
 The record icon should turn red ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png).
 
-The browser will **not** navigate. **This action will take over the current active tab of the browser.** Focus has already been givin to your web app. You are now ready to start recording user actions in your web app. All user actions recorded will be appended to the just truncated test.
+The browser will **not** navigate. **This action will take over the current active tab of the browser.** Focus has already been given to your web app. You are now ready to start recording user actions in your web app. All user actions recorded will be appended to the just truncated test.
 
 ## Recording User Actions
 Start using your application 'normally'. When Brimstone observes what it considers to be an atomic user action it will record the screen, and update the action card of the workspace. The following user actions are recordable.
