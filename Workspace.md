@@ -2,7 +2,7 @@
 
 Poke the extension icon to launch the workspace ![Brimstone Icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/launchIcon.png). 
 
-# Description
+# Start View
 
 The workspace is the main control window for your recording and testing session. Version v1.1.1 is described below.
 ![Workspace](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/workspace.png)
@@ -25,3 +25,11 @@ The workspace is the main control window for your recording and testing session.
 16. Result card. This shows the screenshot expected prior to the next action card.
 17. Thumbnail area. Thumbnail images of the entire test are displayed here allowing for random access to a particular step in the test.
 18. Infobar area. Various information is displayed here during use.  
+
+# Recording View
+
+# Playing View
+
+# Loading a Test
+
+# Saving a Test
