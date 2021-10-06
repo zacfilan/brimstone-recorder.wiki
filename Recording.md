@@ -26,14 +26,15 @@ The workspace is the main control window for your recording and testing section.
 17. Thumbnail area. Thumbnail images of the entire test are displayed here allowing for random access to a particular step in the test.
 18. Infobar area. Various information is displayed here during use.  
 
-## Start a recording
-Start a recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
+## Start a new recording
+
+If there is a previously recorded test in the workspace, clear it by clicking the trash icon. Start a recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
 
 Then enter the url you want to start recording from into the prompt popup. 
 
 ![Url Prompt](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/urlPrompt.png)
 
-The record icon should turn red, and the browser should navigate to your URL. Focus has already been givin to your web app. You are now ready to start recording user actions in your web app.
+The record icon should turn red, ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) and the browser should navigate to your URL. Focus has already been givin to your web app. You are now ready to start recording user actions in your web app.
 
 ## Recording User Actions
 Start using your application 'normally'. When Brimstone observes what it considers to be an atomic user action it will record the screen, and update the action card of the workspace. The following user actions are recordable.
@@ -51,14 +52,7 @@ Start using your application 'normally'. When Brimstone observes what it conside
 
 ***Events that happen inside of the shadow DOM are not recorded. The event will be registered and recorded when the actual value changes.
 
-## Stop a recording
-Stop a recording by clicking the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32"> again.
-
-## Resume/Append to a recording.
-Set the current step to the one you want to record over. When you click the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32"> this step and all past this point will be deleted, then 
- your subsequent recorded steps will be appended.
-
-## Dos and Don'ts.
+### Dos and Don'ts.
 
 * Don't use a password manager or chrome autofill to auto populate fields, this is invisible to the recorder.
  
@@ -76,13 +70,12 @@ Set the current step to the one you want to record over. When you click the Vide
 
     Outside of Brimstone, I am in the habit of wiggling the mouse around while I wait for the next screen in the browser to render. I am easily bored. *Don't do this when recording in Brimstone.* Brimstone uses your movement of the mouse as an indication that the screen **is** ready for your next user action. 
 
-# Configuration
+## Stop a recording
+Stop a recording by clicking the Video Recorder icon ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) again, and it should revert to its inactive state ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
 
-Certain aspects of recording an be controlled by user configuration.
-
-## Keypresses
-
-Keypresses are queued and recorded when the user has stopped typing for a configurable amount of time (500ms). Most of the time it suffices to type at a normal speed. However, if you want to record the screen state after each keystoroke (for example to verify a list is filtered/populated correctly every time the user presses a key) just type slow enough to see the recorded state in the workspace after each key.
+## Resume/Append to a recording.
+Set the current step to the one you want to record over. When you click the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32"> this step and all past this point will be deleted, then 
+ your subsequent recorded steps will be appended.
 
 ## FAQ
 1. How do I record scrolling?
