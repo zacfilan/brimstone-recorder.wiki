@@ -33,6 +33,21 @@ Then enter the url you want to start recording from into the prompt popup.
 
 ![Url Prompt](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/urlPrompt.png)
 
+The record icon should turn red, and the browser should navigate to your URL. Focus has already been givin to your web app. You are now ready to start recording user actions in your web app.
+
+## Recording User Actions
+Start using your application 'normally'. When Brimstone observes what it considers to be an atomic user action it will record the screen, and update the action card of the workspace. The following user actions are recordable.
+
+1. keypresses*
+2. mouse left click
+3. mouse right click
+4. mouse left double click
+5. mouse wheel scroll**
+
+*Keypresses are queued and recorded when the user has stopped typing for a configurable amount of time (500ms). Most of the time it suffices to type at a normal speed. However, if you want to record the screen state after each keystroke (for example to verify a list is filtered/populated correctly every time the user presses a key) just type slow enough to see the recorded state in the workspace after each key.
+
+**Mouse wheel scroll events are (as of v1.1.1) aggregated in such a way the first may not update the browser. This is a known issue that will fixed.
+
 ## Stop a recording
 Stop a recording by clicking the Video Recorder icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/video-solid.svg" alt="alt text" width="32" height="32"> again.
 
