@@ -28,13 +28,15 @@ The workspace is the main control window for your recording and testing section.
 
 ## Start a new recording
 
-If there is a previously recorded test in the workspace, clear it by clicking the trash icon. Start a recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
+If there is a previously recorded test in the workspace, clear it by clicking the trash icon. Start a new recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).
 
 Then enter the url you want to start recording from into the prompt popup. 
 
 ![Url Prompt](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/urlPrompt.png)
 
-The record icon should turn red, ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) and the browser should navigate to your URL. Focus has already been givin to your web app. You are now ready to start recording user actions in your web app.
+
+
+The record icon should turn red, ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) and the browser should navigate to your URL. **This action will take over the current active tab of the browser.** Focus has already been givin to your web app. You are now ready to start recording user actions in your web app.
 
 ## Recording User Actions
 Start using your application 'normally'. When Brimstone observes what it considers to be an atomic user action it will record the screen, and update the action card of the workspace. The following user actions are recordable.
