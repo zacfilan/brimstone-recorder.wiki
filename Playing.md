@@ -5,6 +5,10 @@ Start playing by clicking the play icon ![Play Button](https://github.com/zacfil
 
 **This will take over control of the active tab in the browser.** The icon will turn green ![Play Button](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/playingIcon.png).
 
+# Resume Play from Failed Step
+
+A common workflow is to play from the beginning, [address a screen mismatch](), then resume play from the failed step to move onto the next issue. This situation is detected by Brimstone. If the current step is a failed step, **then playing from this step will only check the screen, not drive the acion again**.
+
 # Stop Playing
 
 Stop playing by clicking the play icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/play-solid.svg" alt="alt text" width="32" height="32"> again.
