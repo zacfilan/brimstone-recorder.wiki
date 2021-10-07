@@ -7,7 +7,13 @@ Start playing by clicking the play icon ![Play Button](https://github.com/zacfil
 
 # Resume Play from Failed Step
 
-A common workflow is to play from the beginning, [address a screen mismatch](), then resume play from the failed step to move onto the next issue. This situation is detected by Brimstone. If the current step is a failed step, **then playing from this step will only check the screen, not drive the acion again**.
+A common workflow is to play from the beginning, [address a screen mismatch](https://github.com/zacfilan/brimstone-recorder/wiki/Addressing-Screen-Mismatches), then resume play from the failed step to move onto the next issue. This situation is detected automatically by Brimstone. If the current step is a failed step, **then playing from this step will only check the screen, not re-drive this failed user action into the browser**.
+
+Resume play from a failed step by clicking the play icon ![Play Button](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/playButton.png), on a failed step. **This will take over control of the active tab in the browser.** The icon will turn green ![Play Button](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/playingIcon.png), and play will resume from the failed step.
+
+# Resume Play from a non-Failed Step
+
+This is a less common action, but is still supported. It requires the active tab of the browser to be in the correct state to drive the current user action. Resume play from a non-failed step by clicking the play icon ![Play Button](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/playButton.png), on a non-failed step. **This will take over control of the active tab in the browser.** The icon will turn green ![Play Button](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/playingIcon.png), the user action will be driven into the browser and play will resume.
 
 # Stop Playing
 
