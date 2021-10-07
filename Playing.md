@@ -1,8 +1,9 @@
 You can play back right after you end a recording, or when you load a saved test.
 
-# Start Playing
+# Play Test from Beginning
 
-Start playing by clicking the play icon <img src="https://github.com/zacfilan/brimstone-recorder/blob/master/images/font-awesome/play-solid.svg" alt="alt text" width="32" height="32">.
+If the current user action card is not the first action rewind the test by clicking the rewind button ![Rewind Button](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/rewindButton.png).  
+Start playing by clicking the play icon ![Play Button](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/playButton.png). **This will take over control of the active tab in the browser.** The icon will turn green 
 
 # Stop Playing
 
