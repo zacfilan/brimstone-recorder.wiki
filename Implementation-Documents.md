@@ -10,12 +10,12 @@ Playback is again accomplished by CDP. However in order to know when it is the r
 
 A user action boundary defines the point in time, when the last user action is done, and before the next user action has started. Currently this screenshot is associated with the action that needs the screen in this state to start driving the action.
 
-*current implementaion*
+*current implementaion*  
 A little adhoc.
 
 *proposed implementation*
 
-After last action is recorded, and just before the next keydown event defines a boundary.
+After last action is recorded, and just before the next keydown event defines a boundary.  
 After last action is recorded, and when the mouse is moved (enough) defines a boundary.
 
 # Recordable User Actions
@@ -24,7 +24,7 @@ After last action is recorded, and when the mouse is moved (enough) defines a bo
 
 When a mousemove event is observed and 500ms passes without a mousedown event, a mousemove user action will be recorded. For example, this allows recording of nested menus that are exposed by hover only. It also makes it possible to identify the prerequisite scrren required to record scrolling by dragging a scrollbar.
 
-### A note about hover styles
+### A note about pseudo class :hover styles
 
 Unrelated to Brimstone, when the mouse is positioned over an element defined css pseudo class :hover styles will be applied. Even if the Brimstone recorder intercepts and drops mousemove, mouseover, mouseenter, mouseleave, and mouseout events, which are all cancelable, the css style will still be applied to the element.
 
@@ -39,7 +39,7 @@ While recording a click action we require the screenshot *just before* the user 
 
 Capture mousedown, take the pic then drive just the mousedown event. This requires queuing events up then releasing them after mousedown is driven. 
 
-### A note about :active style
+### A note about pseudo class :active styles
 Unfortunately, I am unable to completely block other mousedown related handling via preventDefault(), stopPropagation(), and stopImmediatePropagation(). Some other handler can add classes or styles to this element before I screenshot. (Perhaps I can use [this](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents) somehow in the future.)
 
 In paticular, I cannot stop :active state styles from being applied, even when we "capture" mousedown. Why? Because [it's not defined](https://www.nickhart.co.uk/2019/03/12/unusual-behaviour-in-firefox-when-using-preventdefault/). Too bad this isn't a firefox extension. 
