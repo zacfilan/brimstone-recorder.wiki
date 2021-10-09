@@ -8,19 +8,21 @@ Playback is again accomplished by CDP. However in order to know when it is the r
 
 ## Detecting user action boundaries
 
-A user action boundary defines the point in time, then the last user action is done, and before the next user action is started. Currently this screenshot is associated with the action that needs the screen in this state to start driving the action.
+A user action boundary defines the point in time, when the last user action is done, and before the next user action has started. Currently this screenshot is associated with the action that needs the screen in this state to start driving the action.
+
+*current implementaion*
+A little adhoc.
 
 *proposed implementation*
 
-Keydown after last action defined a boundary.
-Mousemouse after lastdetermines
-
+After last action is recorded, and just before the next keydown event defines a boundary.
+After last action is recorded, and when the mouse is moved (enough) defines a boundary.
 
 # Recordable User Actions
 
 ## Mouse Move
 
-When a mousemove event is observed and 500ms passes without a mousedown event, a mousemove user action will be recorded. For example, this allows recording of nested menus that are exposed by hover only.
+When a mousemove event is observed and 500ms passes without a mousedown event, a mousemove user action will be recorded. For example, this allows recording of nested menus that are exposed by hover only. It also makes it possible to identify the prerequisite scrren required to record scrolling by dragging a scrollbar.
 
 ### A note about hover styles
 
