@@ -26,11 +26,14 @@ When a mousemove event is observed and 500ms passes without a mousedown event, a
 
 ### A note about pseudo class :hover styles
 
-Unrelated to Brimstone, when the mouse is positioned over an element defined css pseudo class :hover styles will be applied. Even if the Brimstone recorder intercepts and drops mousemove, mouseover, mouseenter, mouseleave, and mouseout events, which are all cancelable, the css style will still be applied to the element. I may need to inject something like
-`
-pointer-events: none;
-`
-to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot.
+Unrelated to Brimstone, when the mouse is positioned over an element defined css pseudo class :hover styles will be applied. Even if the Brimstone recorder intercepts and drops mousemove, mouseover, mouseenter, mouseleave, and mouseout events, which are all cancelable, the css style will still be applied to the element. This captures the wrong screenshot, instead of the screen before the mousemove start (which is what I want) I essentially get the screen after the mousemove finishes. Options:
+
+1. Inject `pointer-events: none;` to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot.
+2. [Use something in the recorder to force the screenshot to be taken sync](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) before the event handler returns.
+
+  * [html2cavas](https://html2canvas.hertzen.com/)
+  * Record video at the beginning and timestamp images
+
 
 
 
