@@ -33,6 +33,7 @@ Unrelated to Brimstone, when the mouse is positioned over an element defined css
 
   * [html2cavas](https://html2canvas.hertzen.com/)
   * Record video at the beginning and timestamp images
+  * poll until we get an ack 
 
 
 
