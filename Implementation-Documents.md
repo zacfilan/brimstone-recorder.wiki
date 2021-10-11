@@ -26,11 +26,13 @@ When a mousemove event is observed and 500ms passes without a mousedown event, a
 
 ### A note about pseudo class :hover styles
 
-Unrelated to Brimstone, when the mouse is positioned over an element defined css pseudo class :hover styles will be applied. Even if the Brimstone recorder intercepts and drops mousemove, mouseover, mouseenter, mouseleave, and mouseout events, which are all cancelable, the css style will still be applied to the element. I may need to inject something to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot with
-
+Unrelated to Brimstone, when the mouse is positioned over an element defined css pseudo class :hover styles will be applied. Even if the Brimstone recorder intercepts and drops mousemove, mouseover, mouseenter, mouseleave, and mouseout events, which are all cancelable, the css style will still be applied to the element. I may need to inject something like
 `
 pointer-events: none;
 `
+to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot.
+
+
 
 ## Single Click
 
