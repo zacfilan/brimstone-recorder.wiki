@@ -22,18 +22,25 @@ After last action is recorded, and when the mouse is moved (enough) defines a bo
 
 ## Mouse Move
 
-When a mousemove event is observed and 500ms passes without a mousedown event, a mousemove user action will be recorded. For example, this allows recording of nested menus that are exposed by hover only. It also makes it possible to identify the prerequisite scrren required to record scrolling by dragging a scrollbar.
+When a mousemove event is observed and 500ms passes without a subsequent "mousemove terminating" event, a mousemove user action will be recorded. For example, this allows recording of nested menus that are exposed by hover only. Unlike all other recordable user actions, it is speculative if a particular mousemove user action will in fact be recorded. This is implemented by speculativly taking a screenshot on the starting mousemove event, and only using it if a mousemove action is in fact recorded. 
 
 ### A note about pseudo class :hover styles
 
-Unrelated to Brimstone, when the mouse is positioned over an element defined css pseudo class :hover styles will be applied. Even if the Brimstone recorder intercepts and drops mousemove, mouseover, mouseenter, mouseleave, and mouseout events, which are all cancelable, the css style will still be applied to the element. This captures the wrong screenshot, instead of the screen before the mousemove start (which is what I want) I essentially get the screen after the mousemove finishes. Options:
+Unrelated to Brimstone, when the mouse is positioned over an element defined css pseudo class :hover styles will be applied. The speculative mousemove screenshot (like all user action screenshots) happens *before* the mousemove event - recall it is used to determine when it is okay to start (during playback) the mousemove action. The screenshot doesn't capture where the mousemove ends up, but rather what the screen was before the mousemove started.
 
-1. Inject `pointer-events: none;` to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot.
-2. [Use something in the recorder to force the screenshot to be taken sync](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) before the event handler returns.
+### A note about alternative synchronous screen recording techniques
+
+Sometimes in the course of debugging I wonder about alternative methods of recording the screen synchronously. Here are a few pointers to info I've research and not used. [Use something in the recorder to force the screenshot to be taken sync](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) before the event handler returns.
 
   * [html2cavas](https://html2canvas.hertzen.com/)
   * Record video at the beginning and timestamp images
-  * poll until we get an ack 
+
+### A note about modifying css to record the correct state
+
+This is a technique I do not use. Here are a few things I have considered and discarded:
+  * Inject `pointer-events: none;` to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot.
+  * poll until we get an ack on an async record
+  * stall the recorder thread, by CPU spike or sync ajax call will the async call to record the screen completes
 
 
 
