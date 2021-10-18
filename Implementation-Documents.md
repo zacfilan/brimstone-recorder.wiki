@@ -51,6 +51,8 @@ The approach then relies on an assumption that the user mousemoved to the scroll
 
 > In order to avoid a race condition during scroll recording, **always wait for the mouse move to register before you start the scrolling**. If you do not you *may* misrecord the expected starting state.
 
+> TBD I am not sure if the clientX, clientY position is sufficient to determine the element being scrolled. It might actually be on the scrollbar which should be sufficient to get the dom element from. But at the time I was not sure, and I went ahead and used CSS selectors for this purpose. I know this to be a less reliable technique though. 
+
 ## Single Click
 
 Unrelated to Brimstone, a single click user action generates a sequence of events: mousedown, mouseup, click. Mousedown will generally also change focus to the current element, make it the active element, and blur whatever element had focus before.
