@@ -44,7 +44,7 @@ Unrelated to Brimstone, when the mouse is positioned over an element, any define
 >1. A discarded thought is to sync inject `pointer-events: none;` to [disable :hover styles]>>(https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot. But this will not work, since the hover effect might be on the starting element.
 >2. An untested thought is to [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-/Input/#method-setIgnoreInputEvents) until the screenshot is taken. This still might be a race condition, but maybe can decrease the window the race can occur in.
 >3. Another untested thought is to block the recorder thread with a with a CPU spike, or synchronous ajax call. It would be great if the sync ajax call would return when the screenshot was taken.  
->4. Another untested thought is to sync inject an overlay that would block the hover event. Would it undo a require one on the current element?
+>4. Another untested thought is to sync inject an overlay that would block the hover event. Would it undo required hover css on the element under the current mouse position? 
 
 
 ## Scrolling
