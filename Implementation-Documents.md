@@ -41,7 +41,10 @@ The speculative mousemove screenshot (like all user action screenshots) happens 
 
 Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels them, the style is still applied*. It is possible this can affect the pre-requisite screenshot taken for a mousemove. The screenshot to take and subsequent user actions race. If the user moves the mouse in a way that changes *any element's* hover state (e.g. the one we start on, or move through but do not end on) before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This may be be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
 
-> A possible fix is to sync inject `pointer-events: none;` to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot.
+> A discarded thought is to sync inject `pointer-events: none;` to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot. But this will not work, since the hover effect might be on the starting element.
+
+> An untested thought is to [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents) until the screenshot is taken. This still might be a race condition, but maybe can decrease the window the race can occur in.
+
 
 ## Scrolling
 
@@ -49,9 +52,7 @@ The [scroll DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Document
 
 The approach then relies on an assumption that the user mousemoved to the scrollbar in the firstplace. When a movemove is **recorded**, i.e. at the **end** of the user action, we will take a screenshot speculatively. This will be used as start state before the first scroll event. When the a "terminating scroll event" occurs we will record the a user scroll action with this cached screenshot.
 
-> In order to avoid a race condition during scroll recording, **always wait for the mouse move to register before you start the scrolling**. If you do not you *may* misrecord the expected starting state.
-
-> TBD I am not sure if the clientX, clientY position is sufficient to determine the element being scrolled. It might actually be on the scrollbar which should be sufficient to get the dom element from. But at the time I was not sure, and I went ahead and used CSS selectors for this purpose. I know this to be a less reliable technique though. 
+> In order to avoid a race condition during scroll recording, **always wait for the mouse move to register before you start the scrolling**. If you do not you *may* misrecord the expected starting state of the scroll.
 
 ## Single Click
 
