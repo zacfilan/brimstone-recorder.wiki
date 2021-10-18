@@ -43,6 +43,13 @@ Unrelated to Brimstone, when the mouse is positioned over an element, any define
 
 > A possible fix is to sync inject `pointer-events: none;` to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot.
 
+## Scrolling
+
+The [scroll DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event) is not cancelable. Queueing is not an option. Further, scrolling on scroll bars happens within the shadow DOM. This means that the recorder can see a mousedown event, then a sequence of scroll events, then a mouseup event (e.g. the mousemove events in the shadow DOM are not visible/recordable). The mousedown and mouseup events cannot be determined to occur "on the scrollbar" since it lives in the shadow DOM. We really can only key off of the scroll events. The approach taken then is similar to mousemove: we don't really need all the scroll events, just the last one. A difference from mousemove recording though is that we can't take a screenshot reliably on the first scroll event, as this screenshot races with concurrent user input which is likely still scrolling content.
+
+The approach then relies on an assumption that the user mousemoved to the scrollbar in the firstplace. 
+ to snag a screenshot on the first one, and hang onto it. If 500ms (configurable) passes without a subsequent "mousemove terminating" event, a mousemove user action will be recorded, using that first screenshot.
+
 ## Single Click
 
 Unrelated to Brimstone, a single click user action generates a sequence of events: mousedown, mouseup, click. Mousedown will generally also change focus to the current element, make it the active element, and blur whatever element had focus before.
