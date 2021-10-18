@@ -22,11 +22,13 @@ After last action is recorded, and when the mouse is moved (enough) defines a bo
 
 ## Mouse Move (Speculative)
 
+The [mousemove DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event) is cancelable. This means it can, in theory anyway, be queued and replayed, later. These tend to come in a group. It seems like queing and replaying all of them is unnecessary, as the last one more or less sums up the sequence. The approach then is to snag a screenshot on the first one
+
 When a mousemove event is observed and 500ms (configurable) passes without a subsequent "mousemove terminating" event, a mousemove user action will be recorded. For example, this allows recording of nested menus that are exposed by hover only. Unlike all other recordable user actions, it is speculative if a particular mousemove user action will in fact be recorded. This is implemented by speculatively taking a screenshot on the starting mousemove event, and only using it if a mousemove action is in fact recorded. 
 
 ### A note about pseudo class :hover styles
 
-Unrelated to Brimstone, when the mouse is positioned over an element defined css pseudo class :hover styles will be applied. The speculative mousemove screenshot (like all user action screenshots) happens *before* the mousemove event - recall it is used to determine when it is okay to start (during playback) the mousemove action. The screenshot doesn't capture where the mousemove ends up, but rather what the screen was before the mousemove started.
+Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels them, the style is still applied*. The speculative mousemove screenshot (like all user action screenshots) happens *before* the mousemove event - recall it is used to determine when it is okay to start (during playback) the mousemove action. The screenshot doesn't capture where the mousemove ends up, but rather what the screen was before the mousemove started.
 
 ### A note about alternative synchronous screen recording techniques
 
