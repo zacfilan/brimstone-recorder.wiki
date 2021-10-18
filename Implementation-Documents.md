@@ -8,7 +8,7 @@ Playback is again accomplished by CDP. However in order to know when it is the r
 
 ## Taking screenshots
 
-Ideally taking screenshots would be a synchronous action to insure the screen isn't changed by the user asynchronously before we snap the state we want. But the CDP operation is async, and synchronous approaches I've researched aren't that robust. [Use something in the recorder to force the screenshot to be taken sync](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) before the event handler returns.
+Ideally taking screenshots would be a synchronous action to insure the screen isn't changed by the user asynchronously before we snap the state we want. But the CDP operation is async, and synchronous approaches I've researched aren't that robust. e.g. htmltocanvas doesn't work with CORs issues. [Use something in the recorder to force the screenshot to be taken sync](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) before the event handler returns.
 
   * [html2cavas](https://html2canvas.hertzen.com/)
   * Record video at the beginning and timestamp images
