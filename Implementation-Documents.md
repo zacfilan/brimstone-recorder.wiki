@@ -6,6 +6,15 @@ During recording, certain events are blocked from being submitted to the browser
 
 Playback is again accomplished by CDP. However in order to know when it is the right time to drive the command into the brower, screenshots are repeatedly taken until the actual screen matches the required (expcted) screen to drive the action. When the actual screen does not match the expected screen within a defined amount of time, the playback of that action is considered failed. At this point the user can investigate the pixel differences. Expected screenshots may be edited in various ways to fix false fails.
 
+## Taking screenshots
+
+Ideally taking screenshots would be a synchronous action to insure the screen isn't changed by the user asynchronously before we snap the state we want. But the CDP operation is async, and synch approaches I've researhed aren't that robust. [Use something in the recorder to force the screenshot to be taken sync](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) before the event handler returns.
+
+  * [html2cavas](https://html2canvas.hertzen.com/)
+  * Record video at the beginning and timestamp images
+
+So for now we live with the race condition, and rely on the user to not change the state async.
+
 ## Detecting user action boundaries
 
 A user action boundary defines the point in time, when the last user action is done, and before the next user action has started. Currently this screenshot is associated with the action that needs the screen in this state to start driving the action.
@@ -22,30 +31,17 @@ After last action is recorded, and when the mouse is moved (enough) defines a bo
 
 ## Mouse Move (Speculative)
 
-The [mousemove DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event) is cancelable. This means it can, in theory anyway, be queued and replayed, later. These tend to come in a group. It seems like queing and replaying all of them is unnecessary, as the last one more or less sums up the sequence. The approach then is to snag a screenshot on the first one
+For example, this allows recording of nested menus that are exposed by hover only. Unlike all other recordable user actions, it is speculative if a particular mousemove user action will in fact be recorded. This is implemented by speculatively taking a screenshot on the starting mousemove event, and only using it if a mousemove action is in fact recorded. 
 
-When a mousemove event is observed and 500ms (configurable) passes without a subsequent "mousemove terminating" event, a mousemove user action will be recorded. For example, this allows recording of nested menus that are exposed by hover only. Unlike all other recordable user actions, it is speculative if a particular mousemove user action will in fact be recorded. This is implemented by speculatively taking a screenshot on the starting mousemove event, and only using it if a mousemove action is in fact recorded. 
+The [mousemove DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event) is cancelable. This means it can, in theory anyway, be queued and replayed, later. These tend to come in a group. Queueing and replaying all of them is unnecessary. The last one sums up the sequence. The approach then is to snag a screenshot on the first one, and hang onto it. If 500ms (configurable) passes without a subsequent "mousemove terminating" event, a mousemove user action will be recorded, using that first screenshot.
 
-### A note about pseudo class :hover styles
+The speculative mousemove screenshot (like all user action screenshots) happens *before* the mousemove event - recall it is used to determine when it is okay to start (during playback) the mousemove action. The screenshot doesn't capture where the mousemove ends up, but rather what the screen was before the mousemove started.
 
-Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels them, the style is still applied*. The speculative mousemove screenshot (like all user action screenshots) happens *before* the mousemove event - recall it is used to determine when it is okay to start (during playback) the mousemove action. The screenshot doesn't capture where the mousemove ends up, but rather what the screen was before the mousemove started.
+#### A note about pseudo class :hover
 
-### A note about alternative synchronous screen recording techniques
+Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels them, the style is still applied*. It is possible this can affect the screenshot taken. The screenshot and user actions race. If the user moves the mouse to some element that records a hover state before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This can maybe be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
 
-Sometimes in the course of debugging I wonder about alternative methods of recording the screen synchronously. Here are a few pointers to info I've research and not used. [Use something in the recorder to force the screenshot to be taken sync](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) before the event handler returns.
-
-  * [html2cavas](https://html2canvas.hertzen.com/)
-  * Record video at the beginning and timestamp images
-
-### A note about modifying css to record the correct state
-
-This is a technique I do not use. Here are a few things I have considered and discarded:
-  * Inject `pointer-events: none;` to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot.
-  * poll until we get an ack on an async record
-  * stall the recorder thread, by CPU spike or sync ajax call will the async call to record the screen completes
-
-
-
+> A possible fix is to sync inject `pointer-events: none;` to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot.
 
 ## Single Click
 
