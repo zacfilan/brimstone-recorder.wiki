@@ -47,8 +47,7 @@ Unrelated to Brimstone, when the mouse is positioned over an element, any define
 
 The [scroll DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event) is not cancelable. Queueing is not an option. Further, scrolling on scroll bars happens within the shadow DOM. This means that the recorder can see a mousedown event, then a sequence of scroll events, then a mouseup event (e.g. the mousemove events in the shadow DOM are not visible/recordable). The mousedown and mouseup events cannot be determined to occur "on the scrollbar" since it lives in the shadow DOM. We really can only key off of the scroll events. The approach taken then is similar to mousemove: we don't really need all the scroll events, just the last one. A difference from mousemove recording though is that we can't take a screenshot reliably on the first scroll event, as this screenshot races with concurrent user input which is likely still scrolling content.
 
-The approach then relies on an assumption that the user mousemoved to the scrollbar in the firstplace. 
- to snag a screenshot on the first one, and hang onto it. If 500ms (configurable) passes without a subsequent "mousemove terminating" event, a mousemove user action will be recorded, using that first screenshot.
+The approach then relies on an assumption that the user mousemoved to the scrollbar in the firstplace. When a movemove is recorded, we will take a screenshot speculatively to be used as start state before the first scroll event. When the a "terminating scroll event" occurs we will record the a user scroll action with the cached screenshot.
 
 ## Single Click
 
