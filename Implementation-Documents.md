@@ -39,7 +39,7 @@ The speculative mousemove screenshot (like all user action screenshots) happens 
 
 #### A note about pseudo class :hover
 
-Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels them, the style is still applied*. It is possible this can affect the pre-requisite screenshot taken for a mousemove. The screenshot to take and subsequent user actions race. If the user moves the mouse in a way that changes *any element's* hover state (e.g. the one we start on, or move through but do not end on) before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This maybe be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
+Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels them, the style is still applied*. It is possible this can affect the pre-requisite screenshot taken for a mousemove. The screenshot to take and subsequent user actions race. If the user moves the mouse in a way that changes *any element's* hover state (e.g. the one we start on, or move through but do not end on) before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This may be be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
 
 > A possible fix is to sync inject `pointer-events: none;` to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot.
 
