@@ -41,11 +41,10 @@ The speculative mousemove screenshot (like all user action screenshots) happens 
 
 Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels them, the style is still applied*. It is possible this can affect the pre-requisite screenshot taken for a mousemove. The screenshot to take and subsequent user actions race. If the user moves the mouse in a way that changes *any element's* hover state (e.g. the one we start on, or move through but do not end on) before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This may be be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
 
-> A discarded thought is to sync inject `pointer-events: none;` to [disable :hover styles](https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot. But this will not work, since the hover effect might be on the starting element.
-
-> An untested thought is to [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents) until the screenshot is taken. This still might be a race condition, but maybe can decrease the window the race can occur in.
-
-> Another untested thought is to block the recorder thread with a with a CPU spike, or synchronous ajax call. It would be great if the sync ajax call would return when the screenshot was taken.  
+>1. A discarded thought is to sync inject `pointer-events: none;` to [disable :hover styles]>>(https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot. But this will not work, since the hover effect might be on the starting element.
+>2. An untested thought is to [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-/Input/#method-setIgnoreInputEvents) until the screenshot is taken. This still might be a race condition, but maybe can decrease the window the race can occur in.
+>3. Another untested thought is to block the recorder thread with a with a CPU spike, or synchronous ajax call. It would be great if the sync ajax call would return when the screenshot was taken.  
+>4. Another untested thought is to sync inject an overlay that would prevent all the hover event from being applied anywhere.`
 
 
 ## Scrolling
