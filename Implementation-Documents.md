@@ -49,7 +49,7 @@ The [scroll DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Document
 
 The approach then relies on an assumption that the user mousemoved to the scrollbar in the firstplace. When a movemove is **recorded**, i.e. at the **end** of the user action, we will take a screenshot speculatively. This can be used as start state before the first scroll event. When the a "terminating scroll event" occurs we will record the a user scroll action with the cached screenshot.
 
-> In order to avoid a race condition during recording scrolling , **always wait for the mouse move to register before you start the scrolling**. If you do not you *may* misrecord the expected starting state.
+> In order to avoid a race condition during scroll recording, **always wait for the mouse move to register before you start the scrolling**. If you do not you *may* misrecord the expected starting state.
 
 ## Single Click
 
