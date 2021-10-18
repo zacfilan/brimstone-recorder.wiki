@@ -22,7 +22,7 @@ After last action is recorded, and when the mouse is moved (enough) defines a bo
 
 ## Mouse Move (Speculative)
 
-When a mousemove event is observed and 500ms (configurable) passes without a subsequent "mousemove terminating" event, a mousemove user action will be recorded. For example, this allows recording of nested menus that are exposed by hover only. Unlike all other recordable user actions, it is speculative if a particular mousemove user action will in fact be recorded. This is implemented by speculativly taking a screenshot on the starting mousemove event, and only using it if a mousemove action is in fact recorded. 
+When a mousemove event is observed and 500ms (configurable) passes without a subsequent "mousemove terminating" event, a mousemove user action will be recorded. For example, this allows recording of nested menus that are exposed by hover only. Unlike all other recordable user actions, it is speculative if a particular mousemove user action will in fact be recorded. This is implemented by speculatively taking a screenshot on the starting mousemove event, and only using it if a mousemove action is in fact recorded. 
 
 ### A note about pseudo class :hover styles
 
