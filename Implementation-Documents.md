@@ -6,7 +6,21 @@ During recording, certain events are blocked from being submitted to the browser
 
 Playback is again accomplished by CDP. However in order to know when it is the right time to drive the command into the brower, screenshots are repeatedly taken until the actual screen matches the required (expcted) screen to drive the action. When the actual screen does not match the expected screen within a defined amount of time, the playback of that action is considered failed. At this point the user can investigate the pixel differences. Expected screenshots may be edited in various ways to fix false fails.
 
-## Taking screenshots
+## Detecting user action boundaries
+
+A user action boundary defines the point in time, when the last user action is done, and before the next user action has started. A screenshot defines a user action boundary. Currently this screenshot is associated with the action that needs the screen in this state to start driving this action.
+
+*current implementaion*  
+A little adhoc.
+
+*proposed implementation*
+
+After last action is recorded, and just before the next keydown event defines a boundary.  
+After last action is recorded, and when the mouse is moved (enough) defines a boundary.
+
+## Taking screenshots implicitly
+
+Screenshots are used by Brimstone as user action boundaries. Brimstone requires a known pre-requisite screenshot, for each recorded user action. During playback Brimstone uses this screenshot to know when it is safe for that recorded user action to be played. Brimstone attempts to implicitly record these just before it records a user action. 
 
 Ideally, taking a screenshot would be synchronous, and handled in the event handler of the recorder. This would insure that the screenshot is taken at the correct time. To do this in the recorder requires a non-CDP/non-extension-API technique. The [techniques to capture a screenshot directly in javascript](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) aren't robust enough.
 
@@ -25,17 +39,12 @@ The following options were explored
 
 A variant on option 2 has shown the best results. The current approach is, whenever we want to take a screenshot we first [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents), then use CDP to take the screenshot, then CDP again to stop ignoring events. A race condition still exists, but it appears negligible. As long as you don't move the mouse "very" quickly it works as expected.
 
-## Detecting user action boundaries
+## Taking screenshots explicitly
 
-A user action boundary defines the point in time, when the last user action is done, and before the next user action has started. Currently this screenshot is associated with the action that needs the screen in this state to start driving the action.
+*not implemented yet* 
 
-*current implementaion*  
-A little adhoc.
-
-*proposed implementation*
-
-After last action is recorded, and just before the next keydown event defines a boundary.  
-After last action is recorded, and when the mouse is moved (enough) defines a boundary.
+If there is a case where the implicit algorithm fails, a screenshot can be taken explicitly. This is done with ctrl+prtscreen. This screenshot will be
+recorded as a boundary and used as the pre-requisite for the next recorded user action.
 
 # Recordable User Actions
 
