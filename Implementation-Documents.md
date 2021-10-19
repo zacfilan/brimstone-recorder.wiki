@@ -8,12 +8,22 @@ Playback is again accomplished by CDP. However in order to know when it is the r
 
 ## Taking screenshots
 
-Ideally taking screenshots would be a synchronous action to insure the screen isn't changed by the user asynchronously before we snap the state we want. But the CDP operation is async, and synchronous approaches I've researched aren't that robust. e.g. htmltocanvas doesn't work with CORs issues. [Use something in the recorder to force the screenshot to be taken sync](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) before the event handler returns.
+Ideally, taking a screenshot would be synchronous, and handled in the event handler of the recorder. This would insure that the screenshot is taken at the correct time. To do this in the recorder requires a non-CDP/non-extension-API technique. The [techniques to capture a screenshot directly in javascript](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) aren't robust enough.
 
-  * [html2cavas](https://html2canvas.hertzen.com/)
-  * Record video at the beginning and timestamp images
+The CDP screenshot operation is robust, but, it is async. This means that the request to take a screenshot and subsequence user input generated events race.  As an example consider  
 
-So for now we live with the race condition, and rely on the user to not change the state async.
+>#### problems with prerequite screenshots for mousemove actions due to pseudo class :hover
+>
+>Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if >the recorder cancels them, the style is still applied*. It is possible this can affect the pre-requisite screenshot taken for a mousemove. The >screenshot to take and subsequent user actions race. If the user moves the mouse in a way that changes *any element's* hover state (e.g. the one we >start on, or move through but do not end on) before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This may >be be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
+
+The following options were explored
+
+>1. Sync inject `pointer-events: none;` to [disable :hover styles]>>(https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot. I would need the css to apply to everything but the current active element.
+>2. An untested thought is to [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents) until the screenshot is taken. This still might be a race condition, but maybe can decrease the window the race can occur in.
+>3. Another untested thought is to block the recorder thread with a with a CPU spike, or synchronous ajax call. It would be great if the sync ajax call would return when the screenshot was taken.  
+>4. Another untested thought is to sync inject an overlay that would block the hover event. Would it undo required hover css on the element under the current mouse position? 
+
+A variant on option 2 has shown the best results. The current approach is, whenever we want to take a screenshot we first [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents), then use CDP to take the screenshot, then CDP again to stop ignoring events. If a race condition still exists, it appears negligible.
 
 ## Detecting user action boundaries
 
@@ -36,17 +46,6 @@ For example, this allows recording of nested menus that are exposed by hover onl
 The [mousemove DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Element/mousemove_event) is cancelable. This means it can, in theory anyway, be queued and replayed, later. These tend to come in a group. Queueing and replaying all of them is unnecessary. The last one sums up the sequence. The approach then is to snag a screenshot on the first one, and hang onto it. If 500ms (configurable) passes without a subsequent "mousemove terminating" event, a mousemove user action will be recorded, using that first screenshot.
 
 The speculative mousemove screenshot (like all user action screenshots) happens *before* the mousemove event - recall it is used to determine when it is okay to start (during playback) the mousemove action. The screenshot doesn't capture where the mousemove ends up, but rather what the screen was before the mousemove started.
-
-#### A note about pseudo class :hover
-
-Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels them, the style is still applied*. It is possible this can affect the pre-requisite screenshot taken for a mousemove. The screenshot to take and subsequent user actions race. If the user moves the mouse in a way that changes *any element's* hover state (e.g. the one we start on, or move through but do not end on) before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This may be be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
-
->Some possible remedies
->1. Sync inject `pointer-events: none;` to [disable :hover styles]>>(https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot. I would need the css to apply to everything but the current active element.
->2. An untested thought is to [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents) until the screenshot is taken. This still might be a race condition, but maybe can decrease the window the race can occur in.
->3. Another untested thought is to block the recorder thread with a with a CPU spike, or synchronous ajax call. It would be great if the sync ajax call would return when the screenshot was taken.  
->4. Another untested thought is to sync inject an overlay that would block the hover event. Would it undo required hover css on the element under the current mouse position? 
-
 
 ## Scrolling
 
