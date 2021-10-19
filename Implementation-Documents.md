@@ -23,7 +23,7 @@ The following options were explored
 >3. Another untested thought is to block the recorder thread with a with a CPU spike, or synchronous ajax call. It would be great if the sync ajax call would return when the screenshot was taken.  
 >4. Another untested thought is to sync inject an overlay that would block the hover event. Would it undo required hover css on the element under the current mouse position? 
 
-A variant on option 2 has shown the best results. The current approach is, whenever we want to take a screenshot we first [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents), then use CDP to take the screenshot, then CDP again to stop ignoring events. If a race condition still exists, it appears negligible.
+A variant on option 2 has shown the best results. The current approach is, whenever we want to take a screenshot we first [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents), then use CDP to take the screenshot, then CDP again to stop ignoring events. A race condition still exists, but it appears negligible. As long as you don't move the mouse "very" quickly it works as expected.
 
 ## Detecting user action boundaries
 
