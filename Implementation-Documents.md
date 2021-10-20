@@ -65,7 +65,7 @@ TLDR; Hover over the vertical scrollbar (not the area) and use the wheel to scro
 The mouse wheel is used for scrolling by users. Using the mouse wheel is the preferred way to record scrolling with Brimstone. For h-scroll the Shift key should be held down while the mouse wheel is turned, while for v-scroll the mouse wheel alone suffices. When used for scrolling, the mouse wheel event will generate a scroll event. The wheel event can be cancelled, while the scroll event cannot. The scroll events inform the browser that, hey something
 scrolled. So these are the most direct measure of aggregate scrolling. 
 
-Brimstone will simulate wheel events, and passively monitor scroll events. The first wheel event will take a pre-requisite screen shot, save the scrollTop and scrollLeft of the target, and then simulate. Subsequent wheel events will just simulate. On timeout after 500ms (configurable) without a wheel event, an aggregate single scroll event will be recorded.
+Brimstone will simulate wheel events, and passively monitor scroll events. The first wheel event will take a pre-requisite screen shot, save the scrollTop and scrollLeft of the target, and then simulate. Subsequent wheel events will just simulate. These will generate scroll events. On timeout after 500ms (configurable) without a scroll event, an aggregate single scroll event will be recorded.
 
 >I do not presently record mose wheel events directly, just the resulting scroll event. If you have an app that uses the mouse wheels for something other
 than scrolling, [upvote the enhancement](https://github.com/zacfilan/brimstone-recorder/issues/99).
