@@ -62,7 +62,7 @@ The mouse wheel is used for scrolling by users. Using the mouse wheel is the pre
 
 ## Scrollbar drag (Scrolling)
 
-TLDR; Use the mouse wheel to record scrolling
+TLDR; Use the [mouse wheel](https://github.com/zacfilan/brimstone-recorder/wiki/Implementation-Documents#mouse-wheel-scrolling) to record scrolling
 
 The [scroll DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event) is not cancelable. Queueing is not an option. Further, scrolling on scroll bars happens within the shadow DOM. This means that the recorder can see a mousedown event, then a sequence of scroll events, then a mouseup event (e.g. the mousemove events in the shadow DOM are not visible/recordable). The mousedown and mouseup events cannot be determined to occur "on the scrollbar" since it lives in the shadow DOM. We really can only key off of the scroll events. The approach taken then is similar to mousemove: we don't really need all the scroll events, just the last one. A difference from mousemove recording though is that we can't take a screenshot reliably on the first scroll event, as this screenshot races with concurrent user input which is likely still scrolling content.
 
