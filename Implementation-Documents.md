@@ -58,6 +58,10 @@ The speculative mousemove screenshot (like all user action screenshots) happens 
 
 ## Mouse Wheel (Scrolling)
 
+TLDR; Hover over the vertical scrollbar (not the area) and use the wheel to scroll vertically, or over the horizontal scrollbar (not the area) and use shift+wheel to scroll horizontally.
+
+> There is some unfinished business in the logic if you don't hover over the scrollbar when you use the mouse wheel. I would need to [detect the first scrollable parent element](https://stackoverflow.com/questions/35939886/find-first-scrollable-parent) and I haven't done that yet..
+
 The mouse wheel is used for scrolling by users. Using the mouse wheel is the preferred way to record scrolling with Brimstone. For h-scroll the Shift key should be held down while the mouse wheel is turned, while for v-scroll the mouse wheel alone suffices. When used for scrolling, the mouse wheel event will generate a scroll event. The wheel event can be cancelled, while the scroll event cannot. The scroll events inform the browser that, hey something
 scrolled. So these are the most direct measure of aggregate scrolling. 
 
