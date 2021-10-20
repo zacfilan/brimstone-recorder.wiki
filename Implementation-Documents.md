@@ -56,6 +56,10 @@ The [mousemove DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Eleme
 
 The speculative mousemove screenshot (like all user action screenshots) happens *before* the mousemove event - recall it is used to determine when it is okay to start (during playback) the mousemove action. The screenshot doesn't capture where the mousemove ends up, but rather what the screen was before the mousemove started.
 
+## Mouse Wheel (Scrolling)
+
+The mouse wheel is by far most often used for scrolling, even though it doesn't have to be. Using the mouse wheel is the preferred way to record scrolling with Brimstone. The mouse wheel is canonically used to indirectly generate scroll events. For h-scroll the Shift key should be held down while the mouse wheel is turned, while for v-scroll the mouse wheel alone suffices.
+
 ## Scrolling
 
 The [scroll DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Document/scroll_event) is not cancelable. Queueing is not an option. Further, scrolling on scroll bars happens within the shadow DOM. This means that the recorder can see a mousedown event, then a sequence of scroll events, then a mouseup event (e.g. the mousemove events in the shadow DOM are not visible/recordable). The mousedown and mouseup events cannot be determined to occur "on the scrollbar" since it lives in the shadow DOM. We really can only key off of the scroll events. The approach taken then is similar to mousemove: we don't really need all the scroll events, just the last one. A difference from mousemove recording though is that we can't take a screenshot reliably on the first scroll event, as this screenshot races with concurrent user input which is likely still scrolling content.
