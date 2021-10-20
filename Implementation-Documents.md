@@ -58,7 +58,7 @@ The speculative mousemove screenshot (like all user action screenshots) happens 
 
 ## Mouse Wheel (Scrolling)
 
-The mouse wheel is by far most often used for scrolling, even though it doesn't have to be. Using the mouse wheel is the preferred way to record scrolling with Brimstone. The mouse wheel is canonically used to indirectly generate scroll events. For h-scroll the Shift key should be held down while the mouse wheel is turned, while for v-scroll the mouse wheel alone suffices.
+The mouse wheel is used for scrolling by users. Using the mouse wheel is the preferred way to record scrolling with Brimstone. For h-scroll the Shift key should be held down while the mouse wheel is turned, while for v-scroll the mouse wheel alone suffices. When used for scrolling, the mouse wheel event will generate a scroll event. The wheel event can be cancelled, while the scroll event cannot. Brimstone will simulate, and aggregate wheel events. The first wheel event will take a pre-requisite screen shot, and simulate. Subsequent wheel events will just simulate. On timeout after 500ms (configurable) without a wheel event, an aggregate single wheel event will be recorded.
 
 ## Scrolling
 
