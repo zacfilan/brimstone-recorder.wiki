@@ -20,24 +20,11 @@ After last action is recorded, and when the mouse is moved (enough) defines a bo
 
 ## Taking screenshots implicitly
 
-Screenshots are used by Brimstone as user action boundaries. Brimstone requires a known pre-requisite screenshot, for each recorded user action. During playback Brimstone uses this screenshot to know when it is safe for that recorded user action to be played. Brimstone attempts to implicitly record these just before it records a user action. 
+Screenshots are used by Brimstone as user action boundaries. To record a user action, Brimstone requires a known pre-requisite screenshot. During playback Brimstone uses this screenshot to know when it is safe for that recorded user action to be played. Brimstone attempts to implicitly record these screenshots just before it detects the beginning of the user action to be recorded. 
 
 Ideally, taking a screenshot would be synchronous, and handled in the event handler of the recorder. This would insure that the screenshot is taken at the correct time. To do this in the recorder requires a non-CDP/non-extension-API technique. The [techniques to capture a screenshot directly in javascript](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) aren't robust enough.
 
-The CDP screenshot operation is robust, but, it is async. This means that the request to take a screenshot and subsequence user input generated events race.  We must address...  
-
-#### problems with prerequite screenshots for mousemove actions due to pseudo class :hover
-
-Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels mousemove/mouseover, the style is still applied*. It is possible this can affect the pre-requisite screenshot taken for a mousemove. The screenshot to take and subsequent user actions race. If the user moves the mouse in a way that changes *any element's* hover state (e.g. the one we start on, or move through but do not end on) before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This may be be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
-
-The following options were explored
-
->1. Sync inject `pointer-events: none;` to [disable :hover styles]>>(https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot. I would need the css to apply to everything but the current active element.
->2. An untested thought is to [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents) until the screenshot is taken. This still might be a race condition, but maybe can decrease the window the race can occur in.
->3. Another untested thought is to block the recorder thread with a with a CPU spike, or synchronous ajax call. It would be great if the sync ajax call would return when the screenshot was taken.  
->4. Another untested thought is to sync inject an overlay that would block the hover event. Would it undo required hover css on the element under the current mouse position? 
-
-A variant on option 2 has shown the best results. The current approach is, whenever we want to take a screenshot we first [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents), then use CDP to take the screenshot, then CDP again to stop ignoring events. A race condition still exists, but it appears negligible. As long as you don't move the mouse "very" quickly it works as expected.
+The CDP screenshot operation is robust, but, it is async. This means that the request to take a screenshot and subsequent user input generated events race.  We must address...  
 
 ## Taking screenshots explicitly
 
@@ -56,11 +43,23 @@ The [mousemove DOM event](https://developer.mozilla.org/en-US/docs/Web/API/Eleme
 
 The speculative mousemove screenshot (like all user action screenshots) happens *before* the mousemove event - recall it is used to determine when it is okay to start (during playback) the mousemove action. The screenshot doesn't capture where the mousemove ends up, but rather what the screen was before the mousemove started.
 
+#### problems with prerequite screenshots for mousemove actions due to pseudo class :hover
+
+Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels mousemove/mouseover, the style is still applied*. It is possible this can affect the pre-requisite screenshot taken for a mousemove. The screenshot to take and subsequent user actions race. If the user moves the mouse in a way that changes *any element's* hover state (e.g. the one we start on, or move through but do not end on) before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This may be be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
+
+The following options were explored
+
+>1. Sync inject `pointer-events: none;` to [disable :hover styles]>>(https://stackoverflow.com/questions/5069110/remove-hover-css-behavior-from-element) before grabbing a screenshot. I would need the css to apply to everything but the current active element.
+>2. An untested thought is to [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents) until the screenshot is taken. This still might be a race condition, but maybe can decrease the window the race can occur in.
+>3. Another untested thought is to block the recorder thread with a with a CPU spike, or synchronous ajax call. It would be great if the sync ajax call would return when the screenshot was taken.  
+>4. Another untested thought is to sync inject an overlay that would block the hover event. Would it undo required hover css on the element under the current mouse position? 
+
+A variant on option 2 has shown the best results. The current approach is, whenever we want to take a screenshot we first [use the CDP to ignore input events](https://chromedevtools.github.io/devtools-protocol/1-3/Input/#method-setIgnoreInputEvents), then use CDP to take the screenshot, then CDP again to stop ignoring events. A race condition still exists, but it appears negligible. As long as you don't move the mouse "very" quickly it works as expected.
+
+
 ## Mouse Wheel (Scrolling)
 
 TLDR; Hover over and use the wheel to scroll vertically, or shift+wheel to scroll horizontally.
-
-> There is some unfinished business in the logic if you don't hover over the scrollbar when you use the mouse wheel. .
 
 The mouse wheel is used for scrolling by users. Using the mouse wheel is the preferred way to record scrolling with Brimstone. For h-scroll the Shift key should be held down while the mouse wheel is turned, while for v-scroll the mouse wheel alone suffices. When used for scrolling, the mouse wheel event will generate a scroll event. The wheel event can be cancelled, while the scroll event cannot. The scroll events inform the browser that, hey something
 scrolled. So these are the most direct measure of aggregate scrolling. 
