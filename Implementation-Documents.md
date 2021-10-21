@@ -24,11 +24,11 @@ Screenshots are used by Brimstone as user action boundaries. Brimstone requires 
 
 Ideally, taking a screenshot would be synchronous, and handled in the event handler of the recorder. This would insure that the screenshot is taken at the correct time. To do this in the recorder requires a non-CDP/non-extension-API technique. The [techniques to capture a screenshot directly in javascript](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) aren't robust enough.
 
-The CDP screenshot operation is robust, but, it is async. This means that the request to take a screenshot and subsequence user input generated events race.  As an example consider  
+The CDP screenshot operation is robust, but, it is async. This means that the request to take a screenshot and subsequence user input generated events race.  We must address...  
 
->#### problems with prerequite screenshots for mousemove actions due to pseudo class :hover
->
->Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if >the recorder cancels them, the style is still applied*. It is possible this can affect the pre-requisite screenshot taken for a mousemove. The >screenshot to take and subsequent user actions race. If the user moves the mouse in a way that changes *any element's* hover state (e.g. the one we >start on, or move through but do not end on) before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This may >be be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
+#### problems with prerequite screenshots for mousemove actions due to pseudo class :hover
+
+Unrelated to Brimstone, when the mouse is positioned over an element, any defined css pseudo class :hover styles will be applied. *It doesn't matter if the recorder cancels mousemove/mouseover, the style is still applied*. It is possible this can affect the pre-requisite screenshot taken for a mousemove. The screenshot to take and subsequent user actions race. If the user moves the mouse in a way that changes *any element's* hover state (e.g. the one we start on, or move through but do not end on) before the async screenshot is taken, the expected starting screen will be recorded incorrectly. This may be be avoided depending on mouse speed and path taken, or simply pixel corrected later. 
 
 The following options were explored
 
@@ -167,3 +167,4 @@ There is a [CSP](https://developer.chrome.com/docs/extensions/mv3/contentSecurit
 
 
 [Here](https://developer.chrome.com/docs/extensions/mv3/sandboxingEval/) is the chrome extension api documention for that.
+
