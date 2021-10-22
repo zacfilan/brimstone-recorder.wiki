@@ -30,10 +30,10 @@ The CDP screenshot operation is robust, but, it is async. This means that the re
 
 ## Taking screenshots explicitly
 
-*not implemented yet* 
+If there is a case where the implicit algorithm fails, a screenshot can be taken explicitly. Press any key(s) combo that doen't change the screen and
+a screenshot will be locked in. e.g. [Shift] by itself is a good one, but many other work just as well. This will be recorded as an action (which does nothing to the screen) and a screenshot will be recorded as the last boundary. This will be used by the next (real) recorded user action.
 
-If there is a case where the implicit algorithm fails, a screenshot can be taken explicitly. This is done with ctrl+prtscreen. This screenshot will be
-recorded as a boundary and used as the pre-requisite for the next recorded user action.
+> There is a [issue to make this a little less hacky](https://github.com/zacfilan/brimstone-recorder/issues/102).
 
 # Recordable User Actions
 
@@ -66,7 +66,7 @@ TLDR; Hover over and use the wheel to scroll vertically, or shift+wheel to scrol
 The mouse wheel is used for scrolling by users. Using the mouse wheel is the preferred way to record scrolling with Brimstone. For h-scroll the Shift key should be held down while the mouse wheel is turned, while for v-scroll the mouse wheel alone suffices. When used for scrolling, the mouse wheel event will generate a scroll event. The wheel event can be cancelled, while the scroll event cannot. The scroll events inform the browser that, hey something
 scrolled. So these are the most direct measure of aggregate scrolling. 
 
-Brimstone will simulate wheel events, and passively monitor scroll events. The first wheel event will take a pre-requisite screen shot, save the scrollTop and scrollLeft of the target, and then simulate. Subsequent wheel events will just simulate. These will generate scroll events. On a "scroll terminationg event" or timeout after 500ms (configurable) without a scroll event, an aggregate single scroll event will be recorded. 
+Brimstone will simulate wheel events, and passively monitor scroll events. The first wheel event will take a pre-requisite screen shot, save the scrollTop and scrollLeft of the target, and then simulate. Subsequent wheel events will just simulate. *(Why not propagete them imstead?)* These will generate scroll events. On a "scroll terminationg event" or timeout after 500ms (configurable) without a scroll event, an aggregate single scroll event will be recorded. While scrolling mouseout, mouseeover, and surprisingly mousemove events may be generated, as the scrolled content moves "under" the mouse pointer. These will change hover styles. I suggest an explicit wait after the scroll to lock it in.
 
 >scroll terminating events would be keyup/keydown, since shift can change the direction.
 
