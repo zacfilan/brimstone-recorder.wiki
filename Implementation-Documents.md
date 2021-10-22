@@ -61,12 +61,11 @@ A variant on option 2 has shown the best results. The current approach is, whene
 
 ## Mouse Wheel (Scrolling)
 
-TLDR; Hover over and use the wheel to scroll vertically, or shift+wheel to scroll horizontally.
+TLDR; Best practice: Mousemove to over the *scroll track*, wait for mousemove indication. Use the wheel to scroll vertically, or shift+wheel to scroll horizontally. 
 
-The mouse wheel is used for scrolling by users. Using the mouse wheel is the preferred way to record scrolling with Brimstone. For h-scroll the Shift key should be held down while the mouse wheel is turned, while for v-scroll the mouse wheel alone suffices. When used for scrolling, the mouse wheel event will generate a scroll event. The wheel event can be cancelled, while the scroll event cannot. The scroll events inform the browser that, hey something
-scrolled. So these are the most direct measure of aggregate scrolling. 
+The mouse wheel is used for scrolling by users. Using the mouse wheel is the preferred way to record scrolling with Brimstone. For h-scroll the Shift key should be held down while the mouse wheel is turned, while for v-scroll the mouse wheel alone suffices. When used for scrolling, the mouse wheel event will generate a scroll event. The wheel event can be cancelled, while the scroll event cannot. The scroll events inform the browser that, hey something scrolled. So these are the most direct measure of aggregate scrolling. 
 
-Brimstone will simulate wheel events, and passively monitor scroll events. The first wheel event will take a pre-requisite screen shot, save the scrollTop and scrollLeft of the target, and then simulate. Subsequent wheel events will just simulate. *(Why not propagete them imstead?)* These will generate scroll events. On a "scroll terminationg event" or timeout after 500ms (configurable) without a scroll event, an aggregate single scroll event will be recorded. While scrolling mouseout, mouseeover, and surprisingly mousemove events may be generated, as the scrolled content moves "under" the mouse pointer. These will change hover styles. I suggest an explicit wait after the scroll to lock it in.
+Brimstone will simulate wheel events, and passively monitor scroll events. The first wheel event will take a pre-requisite screen shot, save the scrollTop and scrollLeft of the target, and then simulate. Subsequent wheel events will just simulate. *(Why not propagete them instead?)* These will generate scroll events. On a "scroll terminating event" or timeout after 500ms (configurable) without a scroll event, an aggregate single scroll event will be recorded. While scrolling mouseout, mouseeover, and surprisingly mousemove events may be generated, as the scrolled content moves "under" the mouse pointer. These events can change hover styles, and really *anything* can happen since the app can react to these events too.
 
 >scroll terminating events would be keyup/keydown, since shift can change the direction.
 
