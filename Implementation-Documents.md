@@ -6,6 +6,13 @@ During recording, certain events are blocked from being submitted to the browser
 
 Playback is again accomplished by CDP. However in order to know when it is the right time to drive the command into the brower, screenshots are repeatedly taken until the actual screen matches the required (expcted) screen to drive the action. When the actual screen does not match the expected screen within a defined amount of time, the playback of that action is considered failed. At this point the user can investigate the pixel differences. Expected screenshots may be edited in various ways to fix false fails.
 
+*proposed newer implementation 10/23/2021*
+It has proven dificult to lock in the correct starting state just before a user action is recorded. Instead lock in the ending state using a wait loop. The control flow looks like:  
+* navigate to url action 
+  * show action in left card with last screenshot
+  * show lastscreenshot in the right card
+  * right card loops with replaced screenshot until start of next user action detected
+
 ## Detecting user action boundaries
 
 A user action boundary defines the point in time, when the last user action is done, and before the next user action has started. A screenshot defines a user action boundary. Currently this screenshot is associated with the action that needs the screen in this state to start driving this action.
