@@ -85,6 +85,8 @@ While scrolling, mouseout, mouseeover, and surprisingly mousemove events may be 
 >I do not presently record mouse wheel events directly, just the resulting scroll event. If you have an app that uses the mouse wheels for something other
 than scrolling, [upvote the enhancement](https://github.com/zacfilan/brimstone-recorder/issues/99).
 
+> when first moving the mousewheel it's easy to accidentally first move the mouse. A sloppiness factor will be available to detect and ignore this situation. Otherwise the user has be be really precise with the mouse.
+
 ## Scrollbar drag (Scrolling)
 
 TLDR; Use the [mouse wheel](https://github.com/zacfilan/brimstone-recorder/wiki/Implementation-Documents#mouse-wheel-scrolling) to record scrolling
