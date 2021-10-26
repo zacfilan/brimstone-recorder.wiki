@@ -74,9 +74,13 @@ TLDR; Best practice: Mousemove to over the *scroll track*, wait for mousemove in
 
 The mouse wheel is used for scrolling by users. Using the mouse wheel is the preferred way to record scrolling with Brimstone. For h-scroll the Shift key should be held down while the mouse wheel is turned, while for v-scroll the mouse wheel alone suffices. When used for scrolling, the mouse wheel event will generate a scroll event. The wheel event can be cancelled, while the scroll event cannot. The scroll events inform the browser that, hey something scrolled. So these are the most direct measure of aggregate scrolling. 
 
-Brimstone will simulate wheel events, and passively monitor scroll events. The first wheel event will take a pre-requisite screen shot, save the scrollTop and scrollLeft of the target, and then simulate. Subsequent wheel events will just simulate. *(Why not propagete them instead?)* These will generate scroll events. On a "scroll terminating event" or timeout after 500ms (configurable) without a scroll event, an aggregate single scroll event will be recorded. While scrolling mouseout, mouseeover, and surprisingly mousemove events may be generated, as the scrolled content moves "under" the mouse pointer. These events can change hover styles, and really *anything* can happen since the app can react to these events too.
+Brimstone monitor wheel events for detecting an interrupted user mousemove action. It will propagate wheel events. These will generate scroll events. Brimstone will passively monitor scroll events. The first scroll event will be saved. On a "scroll action terminating event" an aggregate single scroll event will be recorded. This will compare the last to the first to determine direction, for descriptive purposes.
 
->scroll terminating events would be keyup/keydown, since shift can change the direction.
+While scrolling, mouseout, mouseeover, and surprisingly mousemove events may be generated, as the scrolled content moves "under" the mouse pointer. These events can change hover styles, and really *anything* can happen since the app can react to these events too. (This is enough reason to use best proactices and perform mousewheel events over the scrollbars and not the scroll content.)
+
+>scroll action terminating events
+>1. would be keyup/keydown, since shift can change the direction.
+>2. timeout after 500ms (configurable) without a scroll event
 
 >I do not presently record mouse wheel events directly, just the resulting scroll event. If you have an app that uses the mouse wheels for something other
 than scrolling, [upvote the enhancement](https://github.com/zacfilan/brimstone-recorder/issues/99).
