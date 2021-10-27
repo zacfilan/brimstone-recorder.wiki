@@ -34,3 +34,7 @@ Tests I should run before I release a new verion.
 ## Frames
 
 Retest recording and playing from within a frame
+
+## Error Handling
+
+* unterminated mousemoves
