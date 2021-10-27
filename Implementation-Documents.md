@@ -135,6 +135,8 @@ Inject a new 'unset-active' css ruleset (once) into the page that unsets all :ac
 
 ## Double Click
 
+When a user performs a "double click action", the app receives the following event sequence: mousedown, mouseup, click, mousedown, mouseup, click, doubleclick. A doubleclick event is generated in this sequence if the time delta between the two click events is "small". Since I want to record either a double click user action or a single click user action from an event sequence, I intercept all these events. I detect the time delta between clicks in the recorder and either register the recording of a single click user action or double click user action. 
+
 ## Right Click
 
 
