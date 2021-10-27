@@ -2,6 +2,8 @@ Placeholder for how to test this before relase. I would like some automated test
 
 # Basic SmokeTest
 
+Tests I should run before I release a new verion.
+
 ## Recording
 * typing/login [ENTER] key
 * mousemove/focus correct
@@ -12,11 +14,23 @@ Placeholder for how to test this before relase. I would like some automated test
 * wheel scrolling, up down left, right
 * select dropdown (shadow DOM) interaction. mouse scroll drag scroll to set value
 
-
 ## Playing
-
- *play directly from recording
-
+* play directly from recording
 * load
-, play from * **retest everything above in a frame**
+* play from recording
 
+## Misc
+
+* clear existing
+* change a step name
+
+## Correcting Pixel Differences 
+
+* accept differences
+* add volitile rectangles
+* revert changes
+* replace expected with actual
+
+## Frames
+
+Retest recording and playing from within a frame
