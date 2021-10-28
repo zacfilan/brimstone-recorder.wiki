@@ -99,9 +99,9 @@ The approach then relies on an assumption that the user mousemoved to the scroll
 
 ## Single Click
 
-Unrelated to Brimstone, a single click user action generates a sequence of events: mousedown, mouseup, click. Mousedown will generally also change focus to the current element, make it the active element, and blur whatever element had focus before.
+When a user performs a "single click action" the app receives the following event sequence: mousedown, mouseup, click. Mousedown will generally also change focus to the current element, make it the :active element, and blur whatever element had focus before.
 
-While recording a click action we require the screenshot *just before* the user presses mousedown. 
+To record a single click action we require the screenshot *just before* the user presses mousedown. A complication in recording a single click action is that a double click actions is just two single click actions back to back with a "small" delay between them. How do the recorder tell if a single click action is just a single click or the first of a double click? The answer is the recorder, waits a bit after the first click to see if it gets another one, before deciding.
 
 ### Option 1: Capture mousedown
 *not currently used*
