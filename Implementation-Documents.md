@@ -139,9 +139,11 @@ When a user performs a "double click action", the app receives the following eve
 
 ## Shadow DOM (vanilla select element) Dropdowns
 
-When the user performs a "shadow dom input change action" the app receives the following event sequence: mousemove, (focus), mousedown, (focus, focusin,) mousemove, mouseup, click, mousemove, [unknown shadow doom events], **change**, mouseup, click, mouseout, mouseover, mousemove.
+When the user performs a "shadow dom input change action" the app receives the following event sequence *on the same target input element*: mouseover, mousemove*, (focus), mousedown, (focus, focusin,) mousemove, mouseup, click, mousemove*, [unknown shadow doom events], change, mouseup, click, mouseout
 
+next element [mouseover, mousemove] The beginning of a mousemove that I care to record relly starts with mouseover.
 
+Mouseover 
 
 ## Right Click
 
