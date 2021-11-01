@@ -29,13 +29,14 @@ After last action is recorded, and when the mouse is moved (enough) defines a bo
 
 ## Taking screenshots implicitly
 
-Screenshots are used by Brimstone as user action boundaries. To record a user action, Brimstone requires a known pre-requisite screenshot. During playback Brimstone uses this screenshot to know when it is safe for that recorded user action to be played. Brimstone attempts to implicitly record these screenshots just before it detects the beginning of the user action to be recorded. 
+Screenshots are used by Brimstone as user action boundaries. To record a user action into the test, Brimstone requires a known pre-requisite screenshot. During playback Brimstone uses this screenshot to know when it is safe for that recorded user action to be played. During recording, When the user is idle, Brimstone records a screenshot every 500ms. This screenshot is updated in the 'Expected result' card of the workspace. It is the responsibility of the user to determine when this state reflects that the last action has completed correctly. i.e. That it is safe for them to start the next action to be recorded.  
 
-Ideally, taking a screenshot would be synchronous, and handled in the event handler of the recorder. This would insure that the screenshot is taken at the correct time. To do this in the recorder requires a non-CDP/non-extension-API technique. The [techniques to capture a screenshot directly in javascript](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) aren't robust enough.
-
-The CDP screenshot operation is robust, but, it is async. This means that the request to take a screenshot and subsequent user input generated events race.  We must address  
- * [problems with :hover](https://github.com/zacfilan/brimstone-recorder/wiki/Implementation-Documents#problems-with-prerequite-screenshots-for-mousemove-actions-due-to-pseudo-class-hover)
- * [problems with :active]()
+> ### a note about screenshots
+>Ideally, taking a screenshot would be synchronous, and handled in the event handler of the recorder. This would insure that the screenshot is taken at the correct time. To do this in the recorder requires a non-CDP/non-extension-API technique. The [techniques to capture a screenshot directly in javascript](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) aren't robust enough.
+>
+>The CDP screenshot operation is robust, but, it is async. This means that the request to take a screenshot and subsequent user input generated events race.  We must address  
+> * [problems with :hover](https://github.com/zacfilan/brimstone-recorder/wiki/Implementation-Documents#problems-with-prerequite-screenshots-for-mousemove-actions-due-to-pseudo-class-hover)
+> * [problems with :active]()
 
 ## Taking screenshots explicitly
 
