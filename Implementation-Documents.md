@@ -200,3 +200,43 @@ There is a [CSP](https://developer.chrome.com/docs/extensions/mv3/contentSecurit
 
 [Here](https://developer.chrome.com/docs/extensions/mv3/sandboxingEval/) is the chrome extension api documention for that.
 
+# Tests and Playlists
+
+A test is stored as a zipfile. This zipfile contains a description of all the actions in the test, along with screenshots.  
+
+    // iteration.zip contains 
+
+      test.json
+      screenshots/*.png
+
+One or more zipfile tests can be loaded and played in a single load/play operation from the workspace.
+
+In contrast, a playlist is stored as a single JSON file. 
+    
+    // loop3.json contains
+
+    {
+      "author": "zac",
+      "description": "loop 3 times",
+      "play" : [
+        { "name": "iteration.zip" },
+        { "name": "iteration.zip" },
+        { "name": "iteration.zip" }
+      ]
+    }
+
+A playlist is a recursive data structure. A playlist contains a list of playlists identifiers (filenames) in the play property. Complicated tests can be built up from simple tests and useful subtests can be reused. In the previous example, we perform "looping" in a test by recording one iteration of the loop into test "iteration.zip", and then including that iteration (via name) many times into the "loop3.json" playlist. Eventhough a test (.zip) file
+isn't strictly speaking a playlist, the playlist parser is perfectly happy to accept one.
+
+The following example shows a loop of 7 iterations
+ 
+    // loop7.json contains
+
+    {
+      "play": [
+        { "name": "loop3.json" },
+        { "name": "iteration.zip" },
+        { "name": "loop3.json" }
+      ]
+    }
+
