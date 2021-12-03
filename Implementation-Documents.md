@@ -202,7 +202,8 @@ There is a [CSP](https://developer.chrome.com/docs/extensions/mv3/contentSecurit
 
 # Tests and Playlists
 
-*just thinking out loud. this can't be done because I can only access files the user explicitly selects*
+*just thinking out loud. this can't be done because I can only access files the user explicitly selects, uness I get the user to start chrome with
+--disabled-web-security and then we can use file:// protocol to get the local files.*
 
 A test is stored as a zipfile. This zipfile contains a description of all the actions in the test, along with screenshots.  
 
