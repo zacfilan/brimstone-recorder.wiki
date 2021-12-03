@@ -202,6 +202,8 @@ There is a [CSP](https://developer.chrome.com/docs/extensions/mv3/contentSecurit
 
 # Tests and Playlists
 
+*just thinking out loud. this can't be done because I can only access files the user explicitly selects*
+
 A test is stored as a zipfile. This zipfile contains a description of all the actions in the test, along with screenshots.  
 
     // iteration.zip contains 
