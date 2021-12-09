@@ -48,8 +48,60 @@ may look different.
 
 ## Playing View
 
-## Loading a Test
+## Test File Formats
 
+There are two test file formats that Brimstone understands: zip and json. A zip file type test represents a single recording. This zipfile contains a description of all the actions in the recording, along with screenshots.  
+
+    // iteration.zip contains 
+
+      test.json // this json contains desciptions of the actions in this recording along with filenames to their screenshots
+      screenshots/*.png // all the screenshots needed to describe this recording
+
+A json type test represents a playlist of recordings (and/or playlists) 
+    
+    // loop3.json contains
+
+    {
+      "author": "zac",
+      "description": "loop 3 times",
+      "play" : [
+        { "name": "iteration.zip" },
+        { "name": "iteration.zip" },
+        { "name": "iteration.zip" }
+      ]
+    }
+
+A playlist is a recursive data structure. A playlist contains a list of filenames in the play property. These filenames can be zip type (recording) or a json (playlist) type. Complicated tests can be built up using playlists. In the previous example, we perform "looping" in a test by recording one iteration of the loop into test "iteration.zip", and then including that iteration (via name) many times into the "loop3.json" playlist. 
+
+The following example shows a loop of 7 iterations
+ 
+    // loop7.json contains
+
+    {
+      "play": [
+        { "name": "loop3.json" },
+        { "name": "iteration.zip" },
+        { "name": "loop3.json" }
+      ]
+    }
+
+## Loading Tests
+
+Tests are stored locally in a directory specified by the user. 
+
+### Loading a single test or playlist
+
+A single test or playlist can be loaded either by clicking the ![load icon]() or via the menu. 
+
+![File->Load Test](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/fileLoadTest.png).
+
+### Loading multiple tests and/or multiple playlists (suites)
+
+Multiple tests and or multiple playlists (i.e. a test suite) can be loaded by standard multi-select file user interaction: [Contol]-click or [Shift]-click multiple file names in the loader. Test order is determined by lexical filename order, regardless of the order in which you multi-select. 
+
+### Loading a playlist
+
+A playlist is JSON file with a 
 ## Saving a Test
 
 
