@@ -215,4 +215,4 @@ If you want to make the current particular red pixels volatile, click the thumbs
 Brimstone's behavior can be tweaked by options that are accessable by right clicking the icon extension and clicking "Options".
 ![Options](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/options.png)
 
-!{Brimstone Options](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/boptions.png)
+![Brimstone Options](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/boptions.png)
