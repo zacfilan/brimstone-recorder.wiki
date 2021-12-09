@@ -14,6 +14,7 @@ Poke the extension icon to launch the workspace ![Brimstone Icon](https://github
 ### Incognito Access
 
 On the first launch of the extension it will ask for incognito access.
+
 ![incogito request](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/icog.pbg.png)
 
 This is normal, and should be granted. 
@@ -71,7 +72,7 @@ A json type test represents a playlist of recordings (and/or playlists)
       ]
     }
 
-A playlist is a recursive data structure. A playlist contains a list of filenames in the play property. These filenames can be zip type (recording) or a json (playlist) type. Complicated tests can be built up using playlists. In the previous example, we perform "looping" in a test by recording one iteration of the loop into test "iteration.zip", and then including that iteration (via name) many times into the "loop3.json" playlist. 
+A playlist is a recursive data structure. A playlist contains a list of filenames in the play property. These filenames can be zip type (recording) or  json type (playlist). Complicated tests can be built up using playlists. In the previous example, we perform "looping" in a test by recording one iteration of the loop into test "iteration.zip", and then including that iteration (via name) many times into the "loop3.json" playlist. 
 
 The following example shows a loop of 7 iterations
  
@@ -87,21 +88,24 @@ The following example shows a loop of 7 iterations
 
 ## Loading Tests
 
-Tests are stored locally in a directory specified by the user. 
+Tests are stored locally in a directory specified by the user. You should store all your tests under the same well named root directory. Nested subdirectories under here are fine.
 
-### Loading a single test or playlist
+### Loading a single test
 
-A single test or playlist can be loaded either by clicking the ![load icon]() or via the menu. 
+A single test can be loaded either by clicking the ![load icon]() or via the menu. 
 
 ![File->Load Test](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/fileLoadTest.png).
 
-### Loading multiple tests and/or multiple playlists (suites)
+### Loading multiple tests (suites)
 
-Multiple tests and or multiple playlists (i.e. a test suite) can be loaded by standard multi-select file user interaction: [Contol]-click or [Shift]-click multiple file names in the loader. Test order is determined by lexical filename order, regardless of the order in which you multi-select. 
+Multiple tests can be loaded by standard multi-select file user interaction: [Contol]-click or [Shift]-click multiple file names in the loader. Test order is determined by lexical filename order, regardless of the order in which you multi-select. (In order to have strict control, instead of multi-select define a top level playlist and load that single file.) 
 
-### Loading a playlist
+#### Loading first playlist
 
-A playlist is JSON file with a 
+Javascript is strict about local file access. In order to load a playlist, it must ultimately be resolved into zip file handles. This means you need to 
+allow javascript access to files that the playlist refers to, directly or indirectly. This is accomplished by allowing access to ALL files under a well
+named testing directory that you will be prompted for.
+
 ## Saving a Test
 
 
