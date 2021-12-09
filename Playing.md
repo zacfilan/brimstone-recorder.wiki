@@ -19,7 +19,7 @@ This is a less common action, but is still supported. It requires the active tab
 
 Stop playing at anytime by clicking the play icon again ![Play Button](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/playingIcon.png), it will revent to its inactive state ![Play Button](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/playButton.png), and play will stop.
 
-## Dos and Don'ts.
+# Dos and Don'ts.
 
 * Don't use a password manager or chrome autofill to auto populate fields, this can interfere with playback.
-* Don't multi-task during playback. Mousing or typing manualy in other applications could affect playback. Put your hands in your pocket.)
+* Don't multi-task during playback. Mousing or typing manualy in other applications could affect playback. Put your hands in your pockets.)
