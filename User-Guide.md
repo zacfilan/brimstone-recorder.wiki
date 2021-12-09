@@ -24,7 +24,9 @@ Allowing for tests to be recorded and played back incognito makes tests more **p
 
 ## Default Workspace View
 
-The workspace is the main control window for your recording and testing session. Version v1.1.1 is described below.
+The workspace is the main control window for your recording and testing session. Version v1.1.1 is described below. Newer versions
+may look different.
+
 ![Workspace](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/workspace.png)
 
 1. Load icon. Use this to load a pre-recorded test from the local filesystem.
