@@ -11,6 +11,17 @@ Once you have installed it, you should pin the extension icon to the toolbar.
 
 Poke the extension icon to launch the workspace ![Brimstone Icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/launchIcon.png). 
 
+### Incognito Access
+
+On the first launch of the extension it will ask for incognito access.
+![incogito request](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/icog.pbg.png)
+
+This is normal, and should be granted. 
+
+![incogito granted](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/icogOk.png)
+
+Allowing for tests to be recorded and played back incognito makes tests more **portable**. Portable in the sense that a test you record will play back correctly for someone else. This is not required however and can be disabled via the options.
+
 ## Default Workspace View
 
 The workspace is the main control window for your recording and testing session. Version v1.1.1 is described below.
@@ -199,4 +210,6 @@ If you want to make the current particular red pixels volatile, click the thumbs
 ### Replace the Expected Screenshot completely
 (_not implemented yet_) If the function of the app has changed (correctly) and you want to replace the original expected screenshot with the new actual one, click the TBD button.
 
+# Options
 
+Brimstone's behavior can be tweaked by options that are accessable by right clicking the icon extension and clicking "Options".
