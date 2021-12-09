@@ -22,4 +22,4 @@ Stop playing at anytime by clicking the play icon again ![Play Button](https://g
 ## Dos and Don'ts.
 
 * Don't use a password manager or chrome autofill to auto populate fields, this can interfere with playback.
-* Don't multi-task during playback. Mousing or typing manualy in other applications could affect playback.
+* Don't multi-task during playback. Mousing or typing manualy in other applications could affect playback. Put your hands in your pocket.)
