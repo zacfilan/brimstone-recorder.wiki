@@ -26,4 +26,4 @@ The intended audience is quality engineers, web-software developers, automation 
 
 # Next Steps
 
-Still here? Cool. Check out the [user Guide](https://github.com/zacfilan/brimstone-recorder/wiki/user-Guide).
+Still here? Cool. Check out the [user guide](https://github.com/zacfilan/brimstone-recorder/wiki/user-Guide).
