@@ -20,7 +20,7 @@ This is normal, and should be granted.
 
 ![incogito granted](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/icogOk.png)
 
-Allowing for tests to be recorded and played back incognito makes tests more **portable**. Portable in the sense that a test you record will play back correctly for someone else. This is not required however and can be disabled via the options.
+Allowing for tests to be recorded and played back incognito makes tests more **portable**. Portable in the sense that a test you record will play back correctly for someone else.
 
 ## Default Workspace View
 
