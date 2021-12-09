@@ -47,7 +47,11 @@ may look different.
 
 ## Recording View
 
+*coming soon*
+
 ## Playing View
+
+*coming soon*
 
 ## Test File Formats
 
@@ -108,8 +112,10 @@ named testing directory that you will be prompted for.
 
 ## Saving a Test
 
+*coming soon*
 
 # Recording
+
 ## Start a new recording
 
 If there is a previously recorded test in the workspace, clear it by clicking the trash icon ![Trach icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/trashIcon.png).  
