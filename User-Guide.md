@@ -1,0 +1,5 @@
+[Installing](https://github.com/zacfilan/brimstone-recorder/wiki/Installing)  
+[Getting Started](https://github.com/zacfilan/brimstone-recorder/wiki/Getting-Started)  
+[Recording](https://github.com/zacfilan/brimstone-recorder/wiki/Recording)  
+[Playing](https://github.com/zacfilan/brimstone-recorder/wiki/Playing)  
+[Addressing Screen Mismatches](https://github.com/zacfilan/brimstone-recorder/wiki/Addressing-Screen-Mismatches)
