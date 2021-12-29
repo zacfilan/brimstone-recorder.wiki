@@ -294,25 +294,21 @@ There are plenty of [issues](https://github.com/zacfilan/brimstone-recorder/issu
  
 # Multi-tab Tests
 
-It is possible to record and play tests that interact with more than one tab. During a recording every frame in every tab *can* record actions. Actions are recorded with a tab identifier which is just the URL of the tab. This is not unique, and may not even be consistent between runs.
-For example, cache-busting query parameters can render an otherwise constant URL identifier volatile. So we accept there are limitations to multi-tab tests, this is just one such limitation.
+It is possible to record and play tests that interact with more than one tab. During a recording every frame in every tab *can* record actions. Actions are recorded with a tab identifier.
 
-During recording "something" creates a new tab. When a tab is created, it could be because of the result of the previously recorded action: for example a recorded button click in the app opens a pop-up, or the user could have manually created a new tab by poking a favorite. In order to fully support the latter, the existing messaging system needs to be generalized, and I am not ready to deal with that. So I'll focus on support of the former scenario first.
+During recording "something" creates a new tab. Each time a tab is created, a counter is incremented and the value is used as the identifier of the tab. In other words, a tab is identified by the order in which it was created during recording.
 
-Brimstone only records one expected screenshot per action, not the screenshot of every open tab every action. A sufficient reason for this is that the chrome extension API screenshot capture mechanism requires the tab being captured to be active have focus and be visually unobstructed. The recording feedback in the second card of the workspace shows the "state" of the app by periodically grabbing screenshots (from the "active" tab) and refreshing that card. This prompts some questions on what is the "active" tab and to show in that 2nd card during multi-tab recordings. Here are the decisions:
+Brimstone only records one expected screenshot per action, not the screenshot of every open tab every action. A sufficient reason for this is that the chrome extension API screenshot capture mechanism requires the tab being captured to be active have focus and be visually unobstructed. The recording feedback in the second card of the workspace shows the "state" of the app by periodically grabbing screenshots (from the "active" tab) and refreshing that card. Hence Brimstone tracks which tab is the "active tab". This prompts some questions on what is the "active" tab and to show in that 2nd card during multi-tab recordings. Here are the decisions:
 
 when recording
-* when a tab is created (tab created callback), this tab becomes the active tab, and is shown. should this create a "create tab" action? that would make sense for externally created tabs, but less so for app created tabs.
-* when an action is recorded/started (e.g. mouse move) this tab becomes the active tab and is shown
+* when a tab is created (caught via tab created callback), this tab becomes the active tab, and is shown. should this create a "create tab" action? that would make sense for externally created tabs, but less so for app created tabs.
+* when an action is recorded/started (e.g. mouse move) this tab is the active tab and is shown
 * when a tab is closed, the previously opened tab becomes active (if there isn't one, the recording is ended). this implies the need for a tab stack. a "close tab" action is recorded, because the tab can be manually closed, and might be the only way it can be closed.
 
 when playing
-* each action knows its tab (via the URL). when the next action tab if different than the current, it means that the currently executing
+* each action knows the tab it occurs on via its stored tab identifier (creation order during recording). when the next action tab is different than the current, it means that the currently executing
  action is expected to create a tab. so we use the next action info to switch the active tab.
-* when a close action is played, we switch to the tab of the next action info. 
-
-
-
+* when a close action is played, we switch to the tab of the next action. 
 
 
  
