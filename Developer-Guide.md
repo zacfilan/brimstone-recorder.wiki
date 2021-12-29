@@ -310,5 +310,11 @@ when playing
  action is expected to create a tab. so we use the next action info to switch the active tab.
 * when a close action is played, we switch to the tab of the next action. 
 
+## Multi-tab and Multi-recording tests
+
+Brimstone supports multi-recording type tests (like suites). Separately, Brimstone supports multi-tab type recordings. But there is a limitation to a multi-recording type test, made up of multi-tab type recordings: I don't yet have a good way to support starting a multi-tab recording. i.e. You can't open up a bunch of tabs and then say, "attach to them all and start recording". The issue is that I am not sure how
+to assign a virtual identifier for each tab that persists between runs of this test.
+
+
 
  
