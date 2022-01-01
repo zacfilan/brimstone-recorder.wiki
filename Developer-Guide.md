@@ -308,8 +308,7 @@ Brimstone only records one expected screenshot per action, not the screenshot of
 * when a tab is closed, the previously opened tab becomes active (if there isn't one, the recording is ended). this implies the need for a tab stack. a "close tab" action is recorded, because the tab can be manually closed, and might be the only way it can be closed.
 
 ## when playing
-* each action knows the tab it occurs on via its stored tab identifier (creation order during recording). when the next action tab is different than the current, it means that the currently executing
- action is expected to create a tab. so we use the next action info to switch the active tab.
+* each action knows the tab and prerequisite screenshot it occurs on. this was stored during recording.  when the tab of the next action to be played is different than the current, it means that between the current action and the next, the active tab changed. e.g. current might create a tab, or the user might have moved to the already existing other tab to perform the action. so we use the next action info to switch the active tab. this implies that when playing we can't just USE the active tab update to do this.
 * when a close action is played, we switch to the tab of the next action. 
 
 
