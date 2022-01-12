@@ -6,8 +6,7 @@ During recording, certain events are blocked from being submitted to the browser
 
 Playback is again accomplished by CDP. However in order to know when it is the right time to drive the command into the brower, screenshots are repeatedly taken until the actual screen matches the required (expcted) screen to drive the action. When the actual screen does not match the expected screen within a defined amount of time, the playback of that action is considered failed. At this point the user can investigate the pixel differences. Expected screenshots may be edited in various ways to fix false fails.
 
-*proposed newer implementation 10/23/2021*
-It has proven dificult to lock in the correct starting state just before a user action is recorded. Instead lock in the ending state using a wait loop. 
+It proved dificult to lock in the correct starting state (by "stopping" the app to take a screenshot) just before a user action is recorded. Instead the recorder continuously takes screenshots and shows them to the user in the right card of the workspace. When that card looks right to the user, i.e. the action they just did completed as they expect, then can start their next action.. 
 
 The control flow looks like:  
 * detect start of user action 
@@ -19,31 +18,18 @@ The control flow looks like:
 
 A user action boundary defines the point in time, when the last user action is done, and before the next user action has started. A screenshot defines a user action boundary. Currently this screenshot is associated with the action that needs the screen in this state to start driving this action.
 
-*current implementaion*  
-A little adhoc.
-
-*proposed implementation*
-
-After last action is recorded, and just before the next keydown event defines a boundary.  
-After last action is recorded, and when the mouse is moved (enough) defines a boundary.
-
 ## Taking screenshots implicitly
 
 Screenshots are used by Brimstone as user action boundaries. To record a user action into the test, Brimstone requires a known pre-requisite screenshot. During playback Brimstone uses this screenshot to know when it is safe for that recorded user action to be played. During recording, When the user is idle, Brimstone records a screenshot every 500ms. This screenshot is updated in the 'Expected result' card of the workspace. It is the responsibility of the user to determine when this state reflects that the last action has completed correctly. i.e. That it is safe for them to start the next action to be recorded.  
 
-> ### a note about screenshots
->Ideally, taking a screenshot would be synchronous, and handled in the event handler of the recorder. This would insure that the screenshot is taken at the correct time. To do this in the recorder requires a non-CDP/non-extension-API technique. The [techniques to capture a screenshot directly in javascript](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) aren't robust enough.
+> ### historical note about screenshots
+>Ideally, taking a screenshot would be synchronous/blocking, and handled in the event handler of the recorder. This would insure that the screenshot is taken at the correct time. To do this in the recorder, in a blocking fashion, requires a non-CDP/non-extension-API technique. And the [techniques to capture a screenshot directly in javascript](https://hackernoon.com/how-to-take-screenshots-in-the-browser-using-javascript-l92k3xq7) aren't robust enough.
 >
->The CDP screenshot operation is robust, but, it is async. This means that the request to take a screenshot and subsequent user input generated events race.  We must address  
+>The CDP screenshot operation is robust, but, it is async. This means that the request to take a screenshot and subsequent user input generated events race.  We run into
 > * [problems with :hover](https://github.com/zacfilan/brimstone-recorder/wiki/Implementation-Documents#problems-with-prerequite-screenshots-for-mousemove-actions-due-to-pseudo-class-hover)
 > * [problems with :active]()
 
-## Taking screenshots explicitly
-
-If there is a case where the implicit algorithm fails, a screenshot can be taken explicitly. Press any key(s) combo that doen't change the screen and
-a screenshot will be locked in. e.g. [Shift] by itself is a good one, but many other work just as well. This will be recorded as an action (which does nothing to the screen) and a screenshot will be recorded as the last boundary. This will be used by the next (real) recorded user action.
-
-> There is a [issue to make this a little less hacky](https://github.com/zacfilan/brimstone-recorder/issues/102).
+In order to avoid all this Brimstone takes screenshots all the time and it is up to the user to look and see if the correct state has been locked in.
 
 # Recordable User Actions
 
