@@ -10,9 +10,9 @@ It proved dificult to lock in the correct starting state (by "stopping" the app 
 
 The control flow looks like:  
 * detect start of user action 
-  * show action in left card with last screenshot
-  * show lastscreenshot in the right card
-  * right card loops with replaced screenshot until start of next user action detected
+* show action in left card with last screenshot
+* show lastscreenshot in the right card
+* right card loops with replaced screenshot until start of next user action detected
 
 ## Detecting user action boundaries
 
@@ -29,7 +29,7 @@ Screenshots are used by Brimstone as user action boundaries. To record a user ac
 > * [problems with :hover](https://github.com/zacfilan/brimstone-recorder/wiki/Implementation-Documents#problems-with-prerequite-screenshots-for-mousemove-actions-due-to-pseudo-class-hover)
 > * [problems with :active]()
 
-In order to avoid all this Brimstone takes screenshots all the time and it is up to the user to look and see if the correct state has been locked in.
+In order to avoid all this Brimstone takes screenshots all the time and it is up to the user to look and see if the correct state has been locked in. 
 
 # Recordable User Actions
 
