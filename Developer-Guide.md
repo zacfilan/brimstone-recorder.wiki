@@ -186,21 +186,18 @@ There is a [CSP](https://developer.chrome.com/docs/extensions/mv3/contentSecurit
 
 [Here](https://developer.chrome.com/docs/extensions/mv3/sandboxingEval/) is the chrome extension api documention for that.
 
-# Tests and Playlists
+# Tests, Suites and Playlists
 
-In order to do this the user must load a base directory that contains all tests and playlists. Once this approval is given then the javascipt can 
-rebuild the playlist from any files under that directory.
-
-A test is stored as a zipfile. This zipfile contains a description of all the actions in the test, along with screenshots.  
+A **test** is stored as a zipfile. This zipfile contains a description of all the actions in it, along with screenshots.  
 
     // iteration.zip contains 
 
-      test.json
+      test.json 
       screenshots/*.png
 
-One or more zipfile tests can be loaded and played in a single load/play operation from the workspace.
+One or more zipfile tests can be loaded and played in a single load/play operation from the workspace. This is done by selecting multiple zip files from the file-picker. This is a quick way to load (and run) a **suite** of tests. *The order of tests when selected this way is determined by lexical file order, not the order they are selected.* e.g. test_0.zip will be loaded before test_1.zip no matter what order they are multi-selected in.  
 
-In contrast, a playlist is stored as a single JSON file. 
+In addition to zipfile tests, Brimstone supports playlist type tests. A **playlist** is stored as a single JSON file. 
     
     // loop3.json contains
 
@@ -214,8 +211,7 @@ In contrast, a playlist is stored as a single JSON file.
       ]
     }
 
-A playlist is a recursive data structure. A playlist contains a list of playlists identifiers (filenames) in the play property. Complicated tests can be built up from simple tests and useful subtests can be reused. In the previous example, we perform "looping" in a test by recording one iteration of the loop into test "iteration.zip", and then including that iteration (via name) many times into the "loop3.json" playlist. Eventhough a test (.zip) file
-isn't strictly speaking a playlist, the playlist parser is perfectly happy to accept one.
+A playlist is used to specify tests to be played in the order specified in the playlist, regardless of the filename. Additionally, the same filename can be specified multiple times. A playlist is a recursive data structure. A playlist contains a list of filenames in the play property. These filenames are either ziptests or playlists. Complicated tests can be built up from simple ones and useful subtests can be reused. In the previous example, we perform "looping" in a test by recording one iteration of the loop into test "iteration.zip", and then including that iteration (via name) many times into the "loop3.json" playlist. 
 
 The following example shows a loop of 7 iterations
  
@@ -228,6 +224,9 @@ The following example shows a loop of 7 iterations
         { "name": "loop3.json" }
       ]
     }
+
+In order to build up a single large test, it makes sense to break it up into smaller manageable, perhaps reusable, pieces. A playlist can specify it is this type of test, by adding the ``suite: false`` property. When set with this property, playback of the test still loads each zip file as needed, but the overall run statistics are reported as a single large test with the name of the playlist. The default for this property is true. When set to true
+the run is considered a sequence of smaller tests that each report their results individually..
 
 # Testing
 
