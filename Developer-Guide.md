@@ -258,27 +258,31 @@ Tests I should run before I release a new verion.
 
 ### Correcting Pixel Differences 
 
-Pixel differences manifest as red pixels in the Differences View. There are 6 ways to "fix" pixel differences.
-#### 1. Mark **all** the specific red pixels as correct.
-When the entire actual screenshot is correct, and the expected is not, use this option to remove all the red pixels. This can happen when the recording was made hastely, i.e. you didn't really make sure that the correct expected screen was recorded. This can also happen if the application function changes, in a correct way, that
-changes the screen from when the recording was made. This option is selected by clicking the "Checkmark" button. All the red pixels should dissappear.
-#### 2. Mark **some** of the specific red pixels as correct.
+Pixel differences manifest as red pixels in the Differences View. There are 6 ways to correct pixel differences.
+
+#### 1. Mark *all* the specific red pixels as *correct*.
+
+When the entire actual screenshot is correct, and the expected is not, use this option to remove all the red pixels. This can happen when the recording was made hastely. i.e. You didn't really make sure that the expected screen that was recorded, was actually correct. This can also happen if the application changes, correctly, due to a code change, for example, and this change produces a different screenshot than before. This option is selected by clicking the "Checkmark" button. All the red pixels should dissappear.
+> This **correction** will be saved. A correction, is set of pixels from the expected screenshot that did not match, and the correspnding set from actual screenshot that was used to replace them. These two sets together are the **condition** of the correction. The later actual set is also called the **fix**. The fix from a correct can be automatically applied later. When **auto-correction** is enabled, when a fail occurs, each correction's condition is evaluated against the current step. If the condition exactly matches, then the fix is applied. Corrections expire when a different test is loaded or the current one is cleared.
+
+#### 2. Mark *some* of the specific red pixels as *correct*.
 
 *not implmented yet*
 
-This is a subcase of the previous. When only some of the red pixels are correct, draw a rectangle around them and then press the "Checkmark" button. The pixels in that rectangle will no longer be red. This is a special operation as it can (and does by default) *automatically apply itself to failing played steps before declaring a falure*. This is a time saver for the user if this delta would occurs on many steps.
-#### 3. Mark **all** of the specific red pixels as unpredictable.
-When every red pixel is unpredictable choose this options. The only time this really is applicable in practice is if there are false red pixels due to what looks like antialising. This looks like extra outline type curves on letters or images. To choose this options click the "Question Mark" button. The red pixels will all become orange.
-#### 4. Mark **some** of the specific red pixels as unpredictable.
-This is a subcase of the previous, that is actually more likely to be used in practice. Often a region of the screen is different each time the step executes. An example would be the current time or date. In cases like this, draw a rectangle around the area, and the click the "Question Mark" button. An orange rectangle will be draw that indicates every pixel in here is unpredictble. The ones that actually mismatched will be highlighted in yellow.
-#### 5. Always allow a certain number of *unspecified* red pixels to exist.
-This is a dirty little hack that should not be used. It was implemented before #2 above was implemented. Use #2 instead of this.
-#### 6. File a bug against the application. The pixels are red because the app isn't working as you expect.
+This is a subcase of the previous. When only some of the red pixels are correct (and some other red ones should be marked unpredictable for example) draw a rectangle around them and then press the "Checkmark" button. Just the pixels in that rectangle will be replaced with the actual pixels. The other red pixels will be left alone. Again this correction becomes available for auto-correction.
+
+#### 3. Mark *all* of the specific red pixels as *unpredictable*.
+
+When every red pixel is unpredictable choose this options. The only time this really is applicable in practice is if there are false red pixels due to what looks like anti-aliasing. This looks like extra outline type curves on letters or images. To choose this option click the "Question Mark" button. The red pixels will all become orange. This correction becomes available for auto-correction.
+
+#### 4. Mark *some* of the specific red pixels as *unpredictable*.
+
+This is a subcase of the previous, that is actually more likely to be used in practice. Often a region of the screen is different each time the step executes, by design of the application being tested. An example would be the current time or date. In cases like this, draw a rectangle around the area, and click the "Question Mark" button. An orange rectangle will be drawn that indicates *every* pixel in this rectangle is unpredictble. The ones that actually mismatched (this time) will be highlighted in yellow. This correction becomes available for auto-correction.
+
+#### 5. File a bug against the application. The pixels are red because the application you are testing isn't working as you expect.
 Brimstone will catch real bugs in the application you are testing. When this happens you should file it as a bug and let the test stay in failed state until the fix is made, and you can retest it. 
 
-
 Soon it will be possible to workaround the issue, looking for later bugs by using #4 above and naming why the region is unpredictabe, which can allow you to go back later and remove these workarounds while waiting for the fix. 
-
 
 ### Frames
 
