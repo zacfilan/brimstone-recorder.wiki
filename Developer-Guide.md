@@ -258,10 +258,27 @@ Tests I should run before I release a new verion.
 
 ### Correcting Pixel Differences 
 
-* accept differences
-* add volitile rectangles
-* revert changes
-* replace expected with actual
+Pixel differences manifest as red pixels in the Differences View. There are 6 ways to "fix" pixel differences.
+#### 1. Mark **all** the specific red pixels as correct.
+When the entire actual screenshot is correct, and the expected is not, use this option to remove all the red pixels. This can happen when the recording was made hastely, i.e. you didn't really make sure that the correct expected screen was recorded. This can also happen if the application function changes, in a correct way, that
+changes the screen from when the recording was made. This option is selected by clicking the "Checkmark" button. All the red pixels should dissappear.
+#### 2. Mark **some** of the specific red pixels as correct.
+
+*not implmented yet*
+
+This is a subcase of the previous. When only some of the red pixels are correct, draw a rectangle around them and then press the "Checkmark" button. The pixles in that rectangle will no longer be red. 
+#### 3. Mark **all** of the specific red pixels as unpredictable.
+When every red pixel is unpredictable choose this options. The only time this really is applicable in practice is if there are false red pixels due to what looks like antialising. This looks like extra outline type curves on letters or images. To choose this options click the "Question Mark" button. The red pixels will all become orange.
+#### 4. Mark **some** of the specific red pixels as unpredictable.
+This is a subcase of the previous, that is actually more likely to be used in practice. Often a region of the screen is different each time the step executes. An example would be the current time or date. In cases like this, draw a rectangle around the area, and the click the "Question Mark" button. An orange rectangle will be draw that indicates every pixel in here is unpredictble. The ones that actually mismatched will be highlighted in yellow.
+#### 5. Always allow a certain number of *unspecified* red pixels to exist.
+This is a dirty little hack that should not be used. It was implemented before #2 above was implemented. Use #2 instead of this.
+#### 6. File a bug against the application. The pixels are red because the app isn't working as you expect.
+Brimstone will catch real bugs in the application you are testing. When this happens you should file it as a bug and let the test stay in failed state until the fix is made, and you can retest it. 
+
+
+Soon it will be possible to workaround the issue, looking for later bugs by using #4 above and naming why the region is unpredictabe, which can allow you to go back later and remove these workarounds while waiting for the fix. 
+
 
 ### Frames
 
