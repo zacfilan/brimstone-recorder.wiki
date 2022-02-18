@@ -260,7 +260,7 @@ It is possible to delete all the actions after the one currently displayed. To d
 
 ## Addressing Screen Mismatches
 
-After a recording has been made it can be played. During playback the expected screen is repeatedly compared against the actual screen. If they do not match in a specified period, the test is failed. 
+After a recording has been made it can be played. During playback the expected screen is repeatedly compared against the actual screen. If they do not match in a specified period, the test is failed, and the "Differences View" is shown.
 
 ### Cycling through the Views
 
@@ -268,7 +268,7 @@ The right card shows the failing screenshot. Clicking on the title of this card,
 
 * Expected View
 * Actual View
-* Allowed Differences View
+* Differences View
 
 ### Expected View
 The expected view is the screenshot taken when the test was recorded. It is considered "correct" by the fact that the person who recorded the test was satisfied it was correct. That is to say, Brimstone doesn't really know that screenshot is correct, it just knows that some user thought it was when they recorded it.
@@ -277,11 +277,15 @@ The expected view is the screenshot taken when the test was recorded. It is cons
 The actual view is the last screenshot that was taken while playing the test. Brimstone repeatedly takes screenshots waiting for the actual screenshot to
 match the expected.
 
-### Allowed Differences View
-This view may show differences between Expected and Actual views as red pixels. It may show volatile regions in orange. Pixels in volatile regions are allowed to differ run over run. If pixels in a volatile region were in fact different this run they are shown in yellow. 
+### Differences View
+This view show differences between Expected and Actual views. It shows unexplained pixel differences as red pixels. It shows unpredictble pixels in orange. Unpredictable regions are allowed to match, or not, run to run. (An example of an unpredictable region might be a clock that shows the current time.) If pixels in an unpredictable region, in fact did not match this run, they are shown in yellow. 
+
+## Dealing with mismatches
+When Brimtone shows you red pixels in the Differences View you need to deal with them. These are potental errors in the application. Red pixels are how
+Brimstone alerts you that something unexpected happened. 
 
 #### Adding a Volatile Region
-If you want to make the current particular red pixels volatile, click the thumbs up button. To add a larger volatile region, use the crosshairs to define one or more rectangles, then click the "thumbs up" button.
+If you want to make the current particular red pixels unpredictble, click the "Unpredictable" (?) button. To add a larger unpredictable region, use the crosshairs to define one or more rectangles, then click the Unpredictable (?) button.
 
 ### Clearing allowed edits
 *documentation coming soon*
