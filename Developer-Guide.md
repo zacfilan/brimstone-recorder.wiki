@@ -266,7 +266,7 @@ changes the screen from when the recording was made. This option is selected by 
 
 *not implmented yet*
 
-This is a subcase of the previous. When only some of the red pixels are correct, draw a rectangle around them and then press the "Checkmark" button. The pixles in that rectangle will no longer be red. 
+This is a subcase of the previous. When only some of the red pixels are correct, draw a rectangle around them and then press the "Checkmark" button. The pixles in that rectangle will no longer be red. This is a special operation as it can (and does by default) *automatically check if is applicable after a play failure and apply's itself to every step*. This is a pretty huge time saver for the user if this delta would occurred on many steps.
 #### 3. Mark **all** of the specific red pixels as unpredictable.
 When every red pixel is unpredictable choose this options. The only time this really is applicable in practice is if there are false red pixels due to what looks like antialising. This looks like extra outline type curves on letters or images. To choose this options click the "Question Mark" button. The red pixels will all become orange.
 #### 4. Mark **some** of the specific red pixels as unpredictable.
