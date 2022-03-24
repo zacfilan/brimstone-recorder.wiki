@@ -258,11 +258,11 @@ It is possible to delete all the actions before the one currently displayed. To 
 
 It is possible to delete all the actions after the one currently displayed. To do this use the edit menu. This delete only occurs to the loaded image of the test, it is not automaticaly saved to disk. You must do that manually.
 
-## Addressing Screen Mismatches
+# Addressing Screen Mismatches
 
 After a recording has been made it can be played. During playback the expected screen is repeatedly compared against the actual screen. If they do not match in a specified period, the test is failed, and the "Differences View" is shown.
 
-### Cycling through the Views
+## Cycling through the Views
 
 The right card shows the failing screenshot. Clicking on the title of this card, shows 3 views
 
@@ -282,9 +282,12 @@ This view show differences between Expected and Actual views. It shows unexplain
 
 ## Dealing with mismatches
 When Brimtone shows you red pixels in the Differences View you need to deal with them. These are potental errors in the application. Red pixels are how
-Brimstone alerts you that something unexpected happened. 
+Brimstone alerts you that something unexpected happened.
 
-#### Adding a Volatile Region
+### Analyze the action and resulting screenshot data
+Look at the action in the left card. Look at the expected and actual results (by cycling through the views). What is the pixel difference between the two? Here you must make a judgement. Is the expected really what should happen, or is the actual really what should happen? Or is it a bit more complicated than that? 
+
+### Adding a Volatile Region
 If you want to make the current particular red pixels unpredictble, click the "Unpredictable" (?) button. To add a larger unpredictable region, use the crosshairs to define one or more rectangles, then click the Unpredictable (?) button.
 
 ### Clearing allowed edits
