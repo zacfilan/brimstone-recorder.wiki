@@ -289,21 +289,24 @@ Brimstone alerts you that something unexpected happened. Pixel differences manif
 ### Correction Action Buttons
 
 There are 3 correction buttons: The question mark, the iron, and the checkbox. The question mark is used to identify a screen region that is *completely* unpredictble run-over-run. As an example consider a date/time. The iron is used to identify a screen region where some of the pixels in that
-region are unpredictable run-over-run. As an example consider anti-aliased pixels. The last is the checkmark button, this is used to replace expected
-pixels with actual pixels. As an example consider an application update. 
+region are unpredictable run-over-run. As an example consider anti-aliased pixels. The checkmark button is used to replace expected
+pixels with actual pixels. As an example consider an application update. The undo button removes all drawn rectangles and corrections, and allows you to start over. 
 
-### Drawing Rectangles/Selecting areas to correct 
+### Drawing Rectangles/Defining Corrections
+One or more rectangles can be drawn directly on the Differences View. Use the cross-hair to define one or more rectangles, then click the correction action button to appy that correction type to all the rectangles. Repeat for different correction types. Corrections, and drawn rectangles, on the current action, can be removed by clicking the undo corrections action. 
 
-One or more rectangles can be drawn around red pixels to identify, and fix them.
+#### Auto-Correction
+Each rectangle **correction** will be saved. A correction, is set of pixels from the expected screenshot that did not match, and the correspnding set from actual screenshot that was used to replace them. These two sets together are the **condition** of the correction. The later actual set is also called the **fix**. The fix from a correction *can be* automatically applied later. When **auto-correction** is enabled, when a fail occurs, each correction's condition is evaluated against the current step. If the condition exactly matches, then the fix is applied. Corrections expire when the current workspace is cleared.
 
-### 1. Mark *all* the specific red pixels as *correct*.
+### 1. Mark *all* the specific red pixels *correct* w/o a rectangle.
 
-When the entire actual screenshot is correct, and the expected is not, use this option to remove all the red pixels. This can happen when the recording was made hastely. i.e. You didn't really make sure that the expected screen that was recorded, was actually correct. This can also happen if the application changes, correctly, due to a code change, for example, and this change produces a different screenshot than before. This option is selected by clicking the "Checkmark" button. All the red pixels should dissappear.
-> This **correction** will be saved. A correction, is set of pixels from the expected screenshot that did not match, and the correspnding set from actual screenshot that was used to replace them. These two sets together are the **condition** of the correction. The later actual set is also called the **fix**. The fix from a correct can be automatically applied later. When **auto-correction** is enabled, when a fail occurs, each correction's condition is evaluated against the current step. If the condition exactly matches, then the fix is applied. Corrections expire when a different test is loaded or the current one is cleared.
+When the entire actual screenshot for this action is correct, the expected screenshot is not, and this correction only applies to this action, then use this option to remove all the red pixels. This can happen when the recording was made hastely. i.e. You didn't really make sure that the expected screenshot that was recorded, was actually correct. This can also happen if the application changes, correctly, due to a code change, for example, and this change produces a different screenshot than before.
 
-### 2. Mark *some* of the specific red pixels as *correct*.
+This option is selected by clicking the "Checkmark" button without drawing any new rectangles. All the red pixels, (and any previous corretions on this action) should dissappear. This type of correction applies to just the current action, and does not participate in auto-correction of future actions.
 
-This is a subcase of the previous. When only some of the red pixels are correct (and some other red ones should be marked unpredictable for example) draw a rectangle around them and then press the "Checkmark" button. Just the pixels in that rectangle will be replaced with the actual pixels. The other red pixels will be left alone. Again this correction becomes available for auto-correction.
+### 2. Mark red pixels as *correct* with a rectangle.
+
+When the actual screen red pixels are correct, and this correction also could apply to subsequent actions, then use this option. (and some other red ones should be marked unpredictable for example), or you have a orrection that could appli draw a rectangle around them and then press the "Checkmark" button. Just the pixels in that rectangle will be replaced with the actual pixels. The other red pixels will be left alone. 
 
 ### 3. Mark *all* of the specific red pixels as *unpredictable*.
 
@@ -318,15 +321,7 @@ This is a subcase of the previous, that is actually more likely to be used in pr
 ### 5. File a bug against the application. The pixels are red because the application you are testing isn't working as you expect.
 Brimstone will catch real bugs in the application you are testing. When this happens you should file it as a bug and let the test stay in failed state until the fix is made, and you can retest it. 
 
-Soon it will be possible to workaround the issue, looking for later bugs by using #4 above and naming why the region is unpredictabe, which can allow you to go back later and remove these workarounds while waiting for the fix. 
-
-### Adding a Volatile Region
-If you want to make the current particular red pixels unpredictble, click the "Unpredictable" (?) button. To add a larger unpredictable region, use the crosshairs to define one or more rectangles, then click the Unpredictable (?) button.
-
 ### Clearing allowed edits
-*documentation coming soon*
-
-#### Replace the Expected Screenshot completely
 *documentation coming soon*
 
 # Options
