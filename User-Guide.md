@@ -258,7 +258,7 @@ It is possible to delete all the actions before the one currently displayed. To 
 
 It is possible to delete all the actions after the one currently displayed. To do this use the edit menu. This delete only occurs to the loaded image of the test, it is not automaticaly saved to disk. You must do that manually.
 
-# Addressing Screen Mismatches
+# Failed Actions/Screen Mismatches
 
 After a recording has been made it can be played. During playback the expected screen is repeatedly compared against the actual screen. If they do not match in a specified period, the test is failed, and the "Differences View" is shown.
 
@@ -278,14 +278,47 @@ The actual view is the last screenshot that was taken while playing the test. Br
 match the expected.
 
 ### Differences View
+
 This view show differences between Expected and Actual views. It shows unexplained pixel differences as red pixels. It shows unpredictble pixels in orange. Unpredictable regions are allowed to match, or not, run to run. (An example of an unpredictable region might be a clock that shows the current time.) If pixels in an unpredictable region, in fact did not match this run, they are shown in yellow. 
 
-## Dealing with mismatches
-When Brimtone shows you red pixels in the Differences View you need to deal with them. These are potental errors in the application. Red pixels are how
-Brimstone alerts you that something unexpected happened.
+## Correcting Pixel Differences 
 
-### Analyze the action and resulting screenshot data
-Look at the action in the left card. Look at the expected and actual results (by cycling through the views). What is the pixel difference between the two? Here you must make a judgement. Is the expected really what should happen, or is the actual really what should happen? Or is it a bit more complicated than that? 
+When Brimtone shows you red pixels in the Differences View you need to deal with them. These are potental errors in the application. Red pixels are how
+Brimstone alerts you that something unexpected happened. Pixel differences manifest as red pixels in the Differences View. There are 6 ways to correct pixel differences. Correcting the pixel differences involve drawing rectangles and/or clicking one on the correction action buttons.
+
+### Correction Action Buttons
+
+There are 3 correction buttons: The question mark, the iron, and the checkbox. The question mark is used to identify a screen region that is *completely* unpredictble run-over-run. As an example consider a date/time. The iron is used to identify a screen region where some of the pixels in that
+region are unpredictable run-over-run. As an example consider anti-aliased pixels. The last is the checkmark button, this is used to replace expected
+pixels with actual pixels. As an example consider an application update. 
+
+### Drawing Rectangles/Selecting areas to correct 
+
+One or more rectangles can be drawn around red pixels to identify, and fix them.
+
+### 1. Mark *all* the specific red pixels as *correct*.
+
+When the entire actual screenshot is correct, and the expected is not, use this option to remove all the red pixels. This can happen when the recording was made hastely. i.e. You didn't really make sure that the expected screen that was recorded, was actually correct. This can also happen if the application changes, correctly, due to a code change, for example, and this change produces a different screenshot than before. This option is selected by clicking the "Checkmark" button. All the red pixels should dissappear.
+> This **correction** will be saved. A correction, is set of pixels from the expected screenshot that did not match, and the correspnding set from actual screenshot that was used to replace them. These two sets together are the **condition** of the correction. The later actual set is also called the **fix**. The fix from a correct can be automatically applied later. When **auto-correction** is enabled, when a fail occurs, each correction's condition is evaluated against the current step. If the condition exactly matches, then the fix is applied. Corrections expire when a different test is loaded or the current one is cleared.
+
+### 2. Mark *some* of the specific red pixels as *correct*.
+
+This is a subcase of the previous. When only some of the red pixels are correct (and some other red ones should be marked unpredictable for example) draw a rectangle around them and then press the "Checkmark" button. Just the pixels in that rectangle will be replaced with the actual pixels. The other red pixels will be left alone. Again this correction becomes available for auto-correction.
+
+### 3. Mark *all* of the specific red pixels as *unpredictable*.
+
+**this is currently not implemented**
+
+When every red pixel is unpredictable choose this options. The only time this really is applicable in practice is if there are false red pixels due to what looks like anti-aliasing. This looks like extra outline type curves on letters or images. To choose this option click the "Question Mark" button. The red pixels will all become orange. This correction becomes available for auto-correction.
+
+### 4. Mark *some* of the specific red pixels as *unpredictable*.
+
+This is a subcase of the previous, that is actually more likely to be used in practice. Often a region of the screen is different each time the step executes, by design of the application being tested. An example would be the current time or date. In cases like this, draw a rectangle around the area, and click the "Question Mark" button. An orange rectangle will be drawn that indicates *every* pixel in this rectangle is unpredictble. The ones that actually mismatched (this time) will be highlighted in yellow. This correction becomes available for auto-correction.
+
+### 5. File a bug against the application. The pixels are red because the application you are testing isn't working as you expect.
+Brimstone will catch real bugs in the application you are testing. When this happens you should file it as a bug and let the test stay in failed state until the fix is made, and you can retest it. 
+
+Soon it will be possible to workaround the issue, looking for later bugs by using #4 above and naming why the region is unpredictabe, which can allow you to go back later and remove these workarounds while waiting for the fix. 
 
 ### Adding a Volatile Region
 If you want to make the current particular red pixels unpredictble, click the "Unpredictable" (?) button. To add a larger unpredictable region, use the crosshairs to define one or more rectangles, then click the Unpredictable (?) button.
