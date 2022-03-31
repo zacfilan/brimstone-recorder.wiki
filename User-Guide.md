@@ -119,10 +119,21 @@ named testing directory that you will be prompted for.
 ## Start a new recording
 
 If there is a previously recorded test in the workspace, clear it by clicking the trash icon ![Trach icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/trashIcon.png).  
-Start a new recording by clicking the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).  
-Then enter the url you want to start recording from into the prompt popup.  
+
+To start a new recording, click the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).  
+Then enter the url you want to start recording from into the prompt popup, or use the last remembered one.  
 ![Url Prompt](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/urlPrompt.png)  
 The record icon should turn red, ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png) and the browser should navigate to your URL. **This action will take over the current active tab of the browser.** Focus has already been given to your web app. You are now ready to start recording user actions in your web app.
+
+## Recording User Actions
+
+You can start using your application via mouse or keyboard actions. Recording requires you to slow down your interaction. When you move the mouse the mouse or type, Brimstone will change the mouse cursor. For example, when you move the mouse, the mouse cursor will change to ![mousemove](https://github.com/zacfilan/brimstone-recorder/blob/master/images/mouse.png). You shouldn't start a *different* user action (e.g. click the mouse) until:
+
+1. the mouse cursor returns to normal
+2. the expected screen (right card) in the Brimstone workspace looks correct to you
+
+Waiting for the mouse cursor to return to normal insures that Brimstone knows that you are done with input-ing the current action type, and starts periodic sampling of the the application screen.
+Waiting for the correct expected screen in the right card, insures that you have determined that the app really is done with your action. e.g. That a click opened a dialog you expect. 
 
 ## Resume/Append to a recording.
 
@@ -130,16 +141,6 @@ If there is already a recording in the workspace it is possible to record over a
 Click record icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png). **This step and all past this point will be deleted!**  
 The record icon should turn red ![Red Record](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/redRecord.png).  
 The browser will **not** navigate. **This action will take over the current active tab of the browser.** Focus has already been given to your web app. You are now ready to start recording user actions in your web app. All user actions recorded will be appended to the just truncated test.  
-
-## Recording User Actions
-
-You can start using your application 'normally' via mouse or keyboard actions. As you interact with the your application, Brimstone will change the mouse cursor to various states to convey information to you. For example, when you move the mouse, the mouse cursor will change to ![mousemove](https://github.com/zacfilan/brimstone-recorder/blob/master/images/mouse.png). You shouldn't start a *different* user action (e.g. click the mouse) until:
-
-1. the mouse cursor returns to normal
-2. the expected screen (right card) in the Brimstone workspace looks correct to you
-
-Step 1 above insures that Brimstone knows that you are done with inputing the current action type, and starts periodic sampling of the the application screen.
-Step 2 above insures that you have determined that the app really is done with your action. e.g. That a click opened a dialog you expect. 
 
 ## Understanding the recorder
 
