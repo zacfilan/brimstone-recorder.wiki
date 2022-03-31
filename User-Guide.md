@@ -127,13 +127,13 @@ The record icon should turn red, ![Red Record](https://github.com/zacfilan/brims
 
 ## Recording User Actions
 
-You can start using your application via mouse or keyboard actions. Recording requires you to slow down your interaction. When you move the mouse the mouse or type, Brimstone will change the mouse cursor. For example, when you move the mouse, the mouse cursor will change to ![mousemove](https://github.com/zacfilan/brimstone-recorder/blob/master/images/mouse.png). You shouldn't start a *different* user action (e.g. click the mouse) until:
+You can start using your application via mouse or keyboard actions. Recording requires you to slow down your interaction with the browser, as well as keeping any eye on the expected screen in the Brimstone workspace. This can take some getting used to. When you move the mouse the mouse or type, Brimstone will change the mouse cursor. For example, when you move the mouse, the mouse cursor will change to ![mousemove](https://github.com/zacfilan/brimstone-recorder/blob/master/images/mouse.png). You shouldn't start a *different* user action (e.g. click the mouse) until both:
 
 1. the mouse cursor returns to normal
 2. the expected screen (right card) in the Brimstone workspace looks correct to you
 
-Waiting for the mouse cursor to return to normal insures that Brimstone knows that you are done with input-ing the current action type, and starts periodic sampling of the the application screen.
-Waiting for the correct expected screen in the right card, insures that you have determined that the app really is done with your action. e.g. That a click opened a dialog you expect. 
+Waiting for the mouse cursor to return to normal insures that Brimstone knows that you are done with input-ing the current action, and starts periodic sampling of the the application screen, which is reflected in the expected screen (right card) of the Brimstone workspace.
+Waiting for the correct expected screen in the right card of the Brimstone workspace, insures that you have determined that the app really is done with your action. e.g. That a click opened a dialog you expect. 
 
 ## Resume/Append to a recording.
 
