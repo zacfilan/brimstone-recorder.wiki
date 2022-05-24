@@ -1,3 +1,6 @@
+Are you looking for the [User Guide](#user-guide)? This is for developer guide, which is for, wait for it, developers. This area documents how and why
+I ade certain decisions in the implementation of this extension. The info may or may be current. You have been warned. :)
+
 # Theory of operation
 
 Recording code, referred to as the recorder, is injected into all frames in the active tab. The recorder intercepts sequences of events which are analyzed to determine a user action. A sequence of user actions constitute a test (or recording). Each user action, among other information, contains a screenshot that represents the state the screen must be in *before* that action can be performed. In other words, it is the expected screen when the *previous* action *completes*.
