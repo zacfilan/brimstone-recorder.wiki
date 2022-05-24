@@ -5,6 +5,17 @@ Once you have installed it, you should pin the extension icon to the toolbar.
 
 ![Pin Extension](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/pinExtension.png)
 
+# Set Some Chrome Flags
+
+It is recommended that you [set the following command line flags](https://www.chromium.org/developers/how-tos/run-chromium-with-flags/) to your shortcut that launches chrome
+    
+    --silent-debugger-extension-api --js-flags=--expose_gc
+
+The first removes a banner that would otherwise be injected by Chrome everytime the extension is recording or playing, this affects the viewport height.
+Although Brimstone can happily work around this by resizing the viewport automatically, but it slows down recording and playback speed. Get rid of it.
+The second allows Brimstone to manually request garbage collection for the app under test. This makes it much easier to detect leaks in the application
+you are testing in just a few steps. 
+
 # Getting Started
 
 ## Launch the Workspace
