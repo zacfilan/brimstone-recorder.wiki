@@ -1,4 +1,4 @@
-Are you looking for the [User Guide](#user-guide)? This is for developer guide, which is for, wait for it, developers. This area documents how and why
+Are you looking for the [User Guide](https://github.com/zacfilan/brimstone-recorder/wiki/user-Guide)? This is for developer guide, which is for, wait for it, developers. This area documents how and why
 I ade certain decisions in the implementation of this extension. The info may or may be current. You have been warned. :)
 
 # Theory of operation
