@@ -25,7 +25,7 @@ you are testing in just a few steps.
 
 For the love of God, and your own sanity install a quality ad blocker extension. Ads can severly hinder the performance of the recorder. The main reason for this, is that ads can repeatedly refresh and induce navigations which trigger callbacks to, blah blah blah. It just slows down recording to the point where you give up. If you want to test Ads, this is not the droid you are looking for. Also enable your ad blocker [extension to work on incognito pages](https://www.google.com/search?q=how+to+enable+chrome+extensions+in+incognito).
 
-# Disable or uninstall password managers
+# Disable/Uninstall Password Managers
 
 Anything which saves you from manually making keystrokes or mousemoves, will muck with recording and playback. The recorder records, user generated key and mouse events and uses those to define the recording, and plays them back later. Password managers circumvent this so wouldn't be in the recording, and interfere with the playback. Get rid of em when you are recording or playing.
 
