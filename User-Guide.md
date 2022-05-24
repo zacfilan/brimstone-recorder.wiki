@@ -27,7 +27,7 @@ For the love of God, and your own sanity install a quality ad blocker extension.
 
 # Disable/Uninstall Password Managers
 
-Anything which saves you from manually making keystrokes or mousemoves, will muck with recording and playback. The recorder records, user generated key and mouse events and uses those to define the recording, and plays them back later. Password managers circumvent this so wouldn't be in the recording, and interfere with the playback. Get rid of em when you are recording or playing.
+Anything which saves you from manually making keystrokes or mousemoves, will muck with recording and playback. The recorder records, user generated key and mouse events and uses those to define the recording, and plays them back later. Get rid of your password manager type extensions when you are recording or playing.
 
 # Let's Go!
 
