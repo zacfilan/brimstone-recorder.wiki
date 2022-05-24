@@ -12,9 +12,18 @@ It is recommended that you [set the following command line flags](https://www.ch
     --silent-debugger-extension-api --js-flags=--expose_gc
 
 The first removes a banner that would otherwise be injected by Chrome everytime the extension is recording or playing, this affects the viewport height.
-Although Brimstone can happily work around this by resizing the viewport automatically, but it slows down recording and playback speed. Get rid of it.
+
+![image](https://user-images.githubusercontent.com/4932744/170063699-81929c91-ab14-4795-b44e-835a6a36aecd.png)
+
+Brimstone can happily work around this by resizing the viewport automatically, but it slows down recording and playback speed. So use this flag to just get rid of it.
+
+
 The second allows Brimstone to manually request garbage collection for the app under test. This makes it much easier to detect leaks in the application
 you are testing in just a few steps. 
+
+# Install an Ad Blocker
+
+For the love of God, and your own sanity install a quality ad blocker extension. Ads can severly hinder the performance of the recorder. The main reason for this, is that ads can repeatedly refresh and induce navigations which trigger callbacks to, blah blah blah. It just slows down recording to the point where you give up. If you want to test Ads, this is not the droid you are looking for. Also enable your ad blocker [extension to work on incognito pages](https://www.google.com/search?q=how+to+enable+chrome+extensions+in+incognito).
 
 # Getting Started
 
