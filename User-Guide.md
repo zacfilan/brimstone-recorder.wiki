@@ -51,7 +51,7 @@ Allowing for tests to be recorded and played back incognito makes tests more **p
 
 The workspace is the main control window for your recording and testing session. The following video is offered for your enjoyment.
 
-[![image](https://user-images.githubusercontent.com/4932744/171209682-728bd8a1-42ab-42be-8bb2-e7767e0e3256.png)](https://youtu.be/oR31FK3DpmA)
+[![image](https://user-images.githubusercontent.com/4932744/171209682-728bd8a1-42ab-42be-8bb2-e7767e0e3256.png)](https://youtu.be/2699OsQkbqg)
 
 ## Test File Formats
 
