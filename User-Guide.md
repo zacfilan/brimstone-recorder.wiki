@@ -69,17 +69,9 @@ may look different.
 13. Thumbnail area. Thumbnail images of the entire test are displayed here allowing for random access to a particular step in the test.
 14. Infobar area. Various information is displayed here during use.  
 
-## Recording View
-
-*documentation coming soon*
-
-## Playing View
-
-*documentation coming soon*
-
 ## Test File Formats
 
-There are two test file formats that Brimstone understands: zip and json. A zip file type test represents a single recording. This zipfile contains a description of all the actions in the recording, along with screenshots.  
+Before we load a test we should know what a test is. There are two test file formats that Brimstone understands: zip and json. A zip file type test represents a single recording. This zipfile contains a description of all the actions in the recording, along with screenshots.  
 
     // iteration.zip contains 
 
