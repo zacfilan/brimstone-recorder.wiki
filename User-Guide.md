@@ -49,25 +49,9 @@ Allowing for tests to be recorded and played back incognito makes tests more **p
 
 ## Default Workspace View
 
-The workspace is the main control window for your recording and testing session. Version v1.10.1 is described below. Newer versions
-may look different.
+The workspace is the main control window for your recording and testing session. The following video is offered for your enjoyment.
 
-![Workspace](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/workspace.png)
-
-1. Load icon. Use this to load a pre-recorded test from the local filesystem.
-2. Save icon. Use this to save the current test to the local filesystem.
-3. Trach icon. Use this to clear the current test from the session. Does not affect filesystem. 
-4. Menus. Descibed later.
-5. Rewind icon. Use this to rewind the recording to the first step. Does not drive the browser.
-6. Back icon. Use this to move back one step in the recording. Does not drive the browser.
-7. Record icon. Use this to start or continue a recording.
-8. Play icon. Use this to play the current recording, from the current position into the browser. This drives the test into the browser.
-9. Forward icon. Use this to move forword on step in the recording. Does not drive the browser.
-10. Fast forward icon. Use this to seek to the last step of the recording. Does not drive the browser.
-11. Action card. This shows the user action performed in this step.
-12. Result card. This shows the screenshot expected prior to the next action card.
-13. Thumbnail area. Thumbnail images of the entire test are displayed here allowing for random access to a particular step in the test.
-14. Infobar area. Various information is displayed here during use.  
+[![image](https://user-images.githubusercontent.com/4932744/171209682-728bd8a1-42ab-42be-8bb2-e7767e0e3256.png)](https://youtu.be/oR31FK3DpmA)
 
 ## Test File Formats
 
