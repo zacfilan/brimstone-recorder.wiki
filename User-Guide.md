@@ -53,67 +53,6 @@ The workspace is the main control window for your recording and testing session.
 
 [![image](https://user-images.githubusercontent.com/4932744/171209682-728bd8a1-42ab-42be-8bb2-e7767e0e3256.png)](https://youtu.be/2699OsQkbqg)
 
-## Test File Formats
-
-Before we load a test we should know what a test is. There are two test file formats that Brimstone understands: zip and json. A zip file type test represents a single recording. This zipfile contains a description of all the actions in the recording, along with screenshots.  
-
-    // iteration.zip contains 
-
-      test.json // this json contains desciptions of the actions in this recording along with filenames to their screenshots
-      screenshots/*.png // all the screenshots needed to describe this recording
-
-A json type test represents a playlist of recordings (and/or playlists) 
-    
-    // loop3.json contains
-
-    {
-      "author": "zac",
-      "description": "loop 3 times",
-      "play" : [
-        { "name": "iteration.zip" },
-        { "name": "iteration.zip" },
-        { "name": "iteration.zip" }
-      ]
-    }
-
-A playlist is a recursive data structure. A playlist contains a list of filenames in the play property. These filenames can be zip type (recording) or  json type (playlist). Complicated tests can be built up using playlists. In the previous example, we perform "looping" in a test by recording one iteration of the loop into test "iteration.zip", and then including that iteration (via name) many times into the "loop3.json" playlist. 
-
-The following example shows a loop of 7 iterations
- 
-    // loop7.json contains
-
-    {
-      "play": [
-        { "name": "loop3.json" },
-        { "name": "iteration.zip" },
-        { "name": "loop3.json" }
-      ]
-    }
-
-## Loading Tests
-
-Tests are stored locally in a directory specified by the user. You should store all your tests under the same well named root directory. Nested subdirectories under here are fine.
-
-### Loading a single test
-
-A single test can be loaded either by clicking the ![load icon]() or via the menu. 
-
-![File->Load Test](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/fileLoadTest.png).
-
-### Loading multiple tests (suites)
-
-Multiple tests can be loaded by standard multi-select file user interaction: [Contol]-click or [Shift]-click multiple file names in the loader. Test order is determined by lexical filename order, regardless of the order in which you multi-select. (In order to have strict control, instead of multi-select define a top level playlist and load that single file.) 
-
-#### Loading first playlist
-
-Javascript is strict about local file access. In order to load a playlist, it must ultimately be resolved into zip file handles. This means you need to 
-allow javascript access to files that the playlist refers to, directly or indirectly. This is accomplished by allowing access to ALL files under a well
-named testing directory that you will be prompted for.
-
-## Saving a Test
-
-*documentation coming soon*
-
 # Recording
 
 ## Start a new recording
@@ -214,6 +153,64 @@ A: Only mouse wheel scrolling is recorded. Specfically, moving scrollbars with m
 
 Q: Why can't I record a maximized tab?  
 A: Brimstone uses the [chrome.debugger](https://developer.chrome.com/docs/extensions/reference/debugger/) API, which injects a banner into the browser. You need to leave some space for it to maintain the requested recording size.  
+
+## Test File Formats
+
+Before we load a test we should know what a test is. There are two test file formats that Brimstone understands: zip and json. A zip file type test represents a single recording. This zipfile contains a description of all the actions in the recording, along with screenshots.  
+
+    // iteration.zip contains 
+
+      test.json // this json contains desciptions of the actions in this recording along with filenames to their screenshots
+      screenshots/*.png // all the screenshots needed to describe this recording
+
+A json type test represents a playlist of recordings (and/or playlists) 
+    
+    // loop3.json contains
+
+    {
+      "author": "zac",
+      "description": "loop 3 times",
+      "play" : [
+        { "name": "iteration.zip" },
+        { "name": "iteration.zip" },
+        { "name": "iteration.zip" }
+      ]
+    }
+
+A playlist is a recursive data structure. A playlist contains a list of filenames in the play property. These filenames can be zip type (recording) or  json type (playlist). Complicated tests can be built up using playlists. In the previous example, we perform "looping" in a test by recording one iteration of the loop into test "iteration.zip", and then including that iteration (via name) many times into the "loop3.json" playlist. 
+
+The following example shows a loop of 7 iterations
+ 
+    // loop7.json contains
+
+    {
+      "play": [
+        { "name": "loop3.json" },
+        { "name": "iteration.zip" },
+        { "name": "loop3.json" }
+      ]
+    }
+
+## Loading Tests
+
+Tests are stored locally in a directory specified by the user. You should store all your tests under the same well named root directory. Nested subdirectories under here are fine.
+
+### Loading a single test
+
+A single test can be loaded either by clicking the ![load icon]() or via the menu. 
+
+![File->Load Test](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/fileLoadTest.png).
+
+### Loading multiple tests (suites)
+
+Multiple tests can be loaded by standard multi-select file user interaction: [Contol]-click or [Shift]-click multiple file names in the loader. Test order is determined by lexical filename order, regardless of the order in which you multi-select. (In order to have strict control, instead of multi-select define a top level playlist and load that single file.) 
+
+#### Loading first playlist
+
+Javascript is strict about local file access. In order to load a playlist, it must ultimately be resolved into zip file handles. This means you need to 
+allow javascript access to files that the playlist refers to, directly or indirectly. This is accomplished by allowing access to ALL files under a well
+named testing directory that you will be prompted for.
+
 
 # Playing
 
