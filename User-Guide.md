@@ -71,6 +71,8 @@ Let's record something! The following video shows how to make your first new rec
 * clearing the workspace
 * loading your recording and playing it again
 
+[![image](https://user-images.githubusercontent.com/89155920/172924788-ad2fffbe-ffd1-4f0f-a5bd-ed71d2ed96d7.png)](https://youtu.be/I2Kq7EMu0Uc)
+
 ## Adding to to your recording
 
 In the first step we just
