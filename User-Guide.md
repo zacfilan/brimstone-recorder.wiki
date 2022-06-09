@@ -55,7 +55,13 @@ The workspace is the main control window for your recording and testing session.
 
 # Recording
 
-## Start a new recording
+The following series of videos will lead you through making your first recording. You will start a recording on some website at a particular viewport resolution. You will learn how to record mouse moves, left mouse clicks, right mouse clicks, left mouse double clicks, mouse wheel actions (i.e. scrolling), keypresses (up/down/chords), and special actions.
+
+## Make your first new recording
+
+Let's record something! The following video shows how to make your first new recording. It will demonstate recording 
+* mouse moves
+* single left mouse clicks
 
 If there is a previously recorded test in the workspace, clear it by clicking the trash icon ![Trach icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/trashIcon.png).  
 
