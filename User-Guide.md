@@ -79,9 +79,12 @@ In the previous video we saw how to make a recording. What if we want to add som
 
 * add steps to a previous recording
 * record wheel events (AKA **scrolling**)
-* record a **double click**
 
-## Recording User Actions
+## Playback Errors
+
+Often when you playback you will encounter pixel differences. The following video will show you four methods for handling pixel differences.
+
+## Recording User Actions (For those who prefer reading over videos)
 
 You can start using your application via mouse or keyboard actions. Recording requires you to slow down your interaction with the browser, as well as keeping any eye on the expected screen in the Brimstone workspace. This can take some getting used to. When you move the mouse, or type, Brimstone will change the mouse cursor. For example, when you move the mouse, the mouse cursor will change to ![mousemove](https://github.com/zacfilan/brimstone-recorder/blob/master/images/mouse.png). You shouldn't start a *different* user action (e.g. don't click the mouse) until both:
 
