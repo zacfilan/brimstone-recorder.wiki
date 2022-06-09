@@ -61,15 +61,15 @@ The following series of videos will lead you through making your first recording
 
 Let's record something! The following video shows how to make your first new recording. It will demonstrate
 
-* setting the URL to record from
-* recording mouse moves
-* recording single left mouse clicks
-* ending the recording
+* **setting the URL** to record from
+* recording **mouse moves**
+* recording **single left mouse clicks**
+* **ending** the recording
 * investigating your recording
-* playing your recording back
-* saving your recording to disk
-* clearing the workspace
-* loading your recording and playing it again
+* **playing** your recording back
+* **saving** your recording to disk
+* **clearing** the workspace
+* **loading** your recording and playing it again
 
 [![image](https://user-images.githubusercontent.com/89155920/172924788-ad2fffbe-ffd1-4f0f-a5bd-ed71d2ed96d7.png)](https://youtu.be/I2Kq7EMu0Uc)
 
