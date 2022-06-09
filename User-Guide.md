@@ -59,10 +59,21 @@ The following series of videos will lead you through making your first recording
 
 ## Make your first new recording
 
-Let's record something! The following video shows how to make your first new recording. It will demonstate recording 
-* mouse moves
-* single left mouse clicks
+Let's record something! The following video shows how to make your first new recording. It will demonstrate
 
+* setting the URL to record from
+* recording mouse moves
+* recording single left mouse clicks
+* ending the recording
+* investigating your recording
+* playing your recording back
+* saving your recording to disk
+* clearing the workspace
+* loading your recording and playing it again
+
+## Adding to to your recording
+
+In the first step we just
 If there is a previously recorded test in the workspace, clear it by clicking the trash icon ![Trach icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/trashIcon.png).  
 
 To start a new recording, click the Video Recorder icon ![Record icon](https://github.com/zacfilan/brimstone-recorder-documentation/blob/main/recordIcon.png).  
