@@ -1,5 +1,23 @@
 Are you looking for the [User Guide](https://github.com/zacfilan/brimstone-recorder/wiki/user-Guide)? This is for developer guide, which is for, wait for it, developers. This area documents how and why
-I ade certain decisions in the implementation of this extension. The info may or may be current. You have been warned. :)
+I made certain decisions in the implementation of this extension. The info may or may be current. You have been warned. :)
+
+# Local Development
+TLDR; Download the brimstone-recorder code and point to it as an [unpacked chrome extension](https://www.google.com/search?q=how+do+i+install+unpacked+extensions+on+chrome). 
+
+I currently use VScode for my IDE. I installed a few extensions Git History, GitLens, Code Spell Checker, Todo Tree, Prettier, etc. I configured Prettier to use single quotes and format on save. Then I cloned the repo locally, and pointed to that directory as an unpacked extension.
+
+Here is my [settings.json](https://www.google.com/search?q=how+do+i+edit+settings+file+from+inside+vscode)
+   
+    {
+        "workbench.colorTheme": "Default Dark+",
+        "workbench.startupEditor": "none",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "bookmarks.useWorkaroundForFormatters": true,
+        "javascript.preferences.quoteStyle": "single",
+        "prettier.singleQuote": true
+    }
+
 
 # Theory of operation
 
