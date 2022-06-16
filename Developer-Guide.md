@@ -4,7 +4,7 @@ I made certain decisions in the implementation of this extension. The info may o
 # Local Development
 TLDR; Download the brimstone-recorder code and point to it as an [unpacked chrome extension](https://www.google.com/search?q=how+do+i+install+unpacked+extensions+on+chrome). 
 
-I currently use VScode for my IDE. I installed a few extensions Git History, GitLens, Code Spell Checker, Todo Tree, Prettier, etc. I configured Prettier to use single quotes and format on save. Then I cloned the repo locally, and pointed to that directory as an unpacked extension.
+I currently use VScode for my IDE. I installed a few extensions Git History, GitLens, Code Spell Checker, Todo Tree, Prettier, etc. I configured Prettier to use single quotes and format on save. Then I [cloned the repo locally](https://www.google.com/search?q=how+do+i+clone+a+git+repository+in+vscode), and pointed to that directory as an unpacked extension.
 
 Here is my [settings.json](https://www.google.com/search?q=how+do+i+edit+settings+file+from+inside+vscode)
    
