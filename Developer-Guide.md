@@ -1,6 +1,6 @@
 Are you looking for the [User Guide](https://github.com/zacfilan/brimstone-recorder/wiki/user-Guide)? This is for developer guide, which is for, wait for it, developers. This area documents how and why
 I made certain decisions in the implementation of this extension. The info may or may be current. You have been warned. :)
-
+te
 # Local Development
 TLDR; Download the brimstone-recorder code and point to it as an [unpacked chrome extension](https://www.google.com/search?q=how+do+i+install+unpacked+extensions+on+chrome). 
 
@@ -252,7 +252,18 @@ the run is considered a sequence of smaller tests that each report their results
 
 # Testing
 
-Placeholder for how to test this before relase. I would like some automated tests. I don't know how to do this though. :)
+So let's go nuts. Let's test brimstone with...brimstone. Brimstone can automate do no harm testing of _anything_ in a browser. I can access the desktop of a cloud VM in the browser. Let's call that VM the test VM. The test VM is a windows 10 box with chrome installed, and with brimstone extension installed there as well. I connect to it with my azure credentials, and launch bastion, which serves the desktop up in the browser.
+
+## Getting Started
+
+1. LAPTOP: Start chrome.
+2. LAPTOP: Connect to azure with my credentials.
+3. LAPTOP: Connect to the desktop via bastion.
+4. LAPTOP: Set the window size to a well known size (e.g. 1280x1024) using chrome windows resizer extension.
+5. TESTVM: Close all the windows in the desktop.
+6. TESTVM: Set it so that chrome opens in a repeatable size/location. windows resizer set to 800x600 @ 0,0
+7. TESTVM: set it so that brimstone opens in a repeatable location. Set the brimstone-options for location to: 480x800 @ 601,0. Then reopen it.
+TBD
 
 ## Basic SmokeTest
 
