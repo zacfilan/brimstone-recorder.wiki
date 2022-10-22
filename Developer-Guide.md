@@ -257,19 +257,19 @@ So let's go nuts. Let's test brimstone with...brimstone. Brimstone can automate 
 ## Getting Started
 
 1. LAPTOP: Start chrome.
-2. LAPTOP: Connect to azure with my credentials.
-3. LAPTOP: Connect to the desktop via bastion.
-4. LAPTOP: Set the window size to a well known size (e.g. 1280x1024) using chrome windows resizer extension.
-5. TESTVM: Close all the windows in the desktop. 
-  a. one time: set up the taskbar to not change - remove time/weather apps etc. 
-  b. one time: add virtual keyboard app to taskboard and chrome
-  c. one time: add git repo so i can git pull dev versions of brimstone-recorder
-  d. one time: add brimstone official and unpacked dev to chrome
-  e. add window resizer to chrome
-    i. add a brimstone testing setting for 1024x768 @0,0
-  f. add uBlock origin (enable in incognito too/pin)
-6. TESTVM: Set it so that chrome opens in a repeatable size/location. windows resizer viewport set (0,0) 800x600
-7. TESTVM: set it so that brimstone opens in a repeatable location. Set the brimstone-options :    (805,0) 475x800
+1. LAPTOP: Connect to azure with my credentials.
+1. LAPTOP: Connect to the desktop via bastion.
+1. LAPTOP: Set the window size to a well known size (e.g. 1280x1024) using chrome windows resizer extension.
+1. TESTVM: Close all the windows in the desktop. 
+1. TESTVM: one time setup
+> * set up the taskbar to not change - remove time/weather apps etc. 
+> * add virtual keyboard app to taskboard and chrome
+> * add git repo so i can git pull dev versions of brimstone-recorder
+> * add uBlock origin (enable in incognito too/pin)
+> * add brimstone official and unpacked dev to chrome
+> * add window resizer to chrome
+>   * set it so that chrome opens in a repeatable size/location. windows resizer viewport set (0,0) 800x600
+> * set it so that brimstone opens in a repeatable location. Set the brimstone-options :    (805,0) 475x800
 
 ## Basic SmokeTest
 
