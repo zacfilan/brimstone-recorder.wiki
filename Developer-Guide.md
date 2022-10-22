@@ -271,6 +271,7 @@ So let's go nuts. Let's test brimstone with...brimstone. Brimstone can automate 
 >   * set it so that chrome opens in a repeatable size/location. windows resizer viewport set (0,0) 800x600. (bastion will actually place this at (5,0))
 >   
 > * set it so that brimstone opens in a repeatable location. Set the brimstone-options :    (805,0) 450x800
+1. LAPTOP: open brimstone recorder and place it to the right of the TESTVM browser. This way the actions when recording will propagate left to right. This means that when I record (everything) I will act in the left most location and wait for the right most to settle.
 
 ## Basic SmokeTest
 
