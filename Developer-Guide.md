@@ -268,8 +268,9 @@ So let's go nuts. Let's test brimstone with...brimstone. Brimstone can automate 
 > * add uBlock origin (enable in incognito too/pin)
 > * add brimstone official and unpacked dev to chrome
 > * add window resizer to chrome
->   * set it so that chrome opens in a repeatable size/location. windows resizer viewport set (0,0) 800x600
-> * set it so that brimstone opens in a repeatable location. Set the brimstone-options :    (805,0) 475x800
+>   * set it so that chrome opens in a repeatable size/location. windows resizer viewport set (0,0) 800x600. (bastion will actually place this at (5,0))
+>   
+> * set it so that brimstone opens in a repeatable location. Set the brimstone-options :    (805,0) 450x800
 
 ## Basic SmokeTest
 
