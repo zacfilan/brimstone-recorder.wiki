@@ -258,7 +258,19 @@ Document the manual tests that should pass before I make a release.
 
 ### w3schools one
 
-Summary: Login to w3schools, search for javascript, scroll down to the date test click the date test. save. rewind run. fix save. delete. load run.
+Steps: 
+1. login to w3schools
+1. search for javascript<enter>
+1. scroll down to the 'date test'
+1. click the date test
+1. end recording
+1. rewind run
+1. play
+1. fix
+1. save.
+1. clear workspace
+1. load run
+1. play
 
 ## Automated Testing - a work in progress
 
