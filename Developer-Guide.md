@@ -252,6 +252,16 @@ the run is considered a sequence of smaller tests that each report their results
 
 # Testing
 
+## Manual Tests
+
+Document the manual tests that should pass before I make a release. 
+
+### w3schools one
+
+Summary: Login to w3schools, search for javascript, scroll down to the date test click the date test. save. rewind run. fix save. delete. load run.
+
+## Automated Testing - a work in progress
+
 So let's go nuts. Let's test brimstone with...brimstone. Brimstone can automate do no harm testing of _anything_ in a browser. I can access the desktop of a cloud VM in the browser. Let's call that VM the test VM. The test VM is a windows 10 box with chrome installed, and with brimstone extension installed there as well. I connect to it with my azure credentials, and launch bastion, which serves the desktop up in the browser.
 
 ## Getting Started
