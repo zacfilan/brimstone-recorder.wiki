@@ -11,7 +11,7 @@ It is recommended that you [set the following command line flags](https://www.ch
     
     --silent-debugger-extension-api --js-flags=--expose_gc
 
-The first removes a banner that would otherwise be injected by Chrome everytime the extension is recording or playing, this affects the viewport height.
+The first removes a banner that would otherwise be injected by Chrome every time the extension is recording or playing, this affects the viewport height. The second makes it possible to do memory performance analysis of your web application.
 
 ![image](https://user-images.githubusercontent.com/4932744/170063699-81929c91-ab14-4795-b44e-835a6a36aecd.png)
 
