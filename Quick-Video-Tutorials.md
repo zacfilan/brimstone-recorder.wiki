@@ -1,0 +1,1 @@
+* [How do I get better chrome identification strings, like beta channel etc.?](https://youtu.be/NzuS2zLSrLE)
